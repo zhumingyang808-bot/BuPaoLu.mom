@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout title={`免责声明｜${SITE.name}`} description="不跑路博客关于推荐性质、推广链接与第三方服务风险的说明。" canonical="/disclaimer/" solidHeader={true}>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container" style="max-width:860px;">
+      <div class="eyebrow">风险提示</div>
+      <h1 class="section-heading">免责声明</h1>
+    </div>
+  </section>
+  <section class="band band--moon">
+    <div class="container prose" style="max-width:860px;">
+      <p>更新日期：{SITE.lastUpdated}</p>
+      <h2>不保证未来持续经营</h2>
+      <p>本站品牌名「不跑路」体现用户对长期稳定体验的期待，不构成对任何第三方机场未来经营状况、在线率、速度或退款能力的担保。任何订阅均应根据自身预算合理控制单次预付周期。</p>
+      <h2>外部入口说明</h2>
+      <p>本站部分品牌官网入口包含推广/邀请参数，当你通过这些链接完成注册或订阅时，站长可能获得少量佣金支持网站维护，这不会增加你的正常支付价格。相关链接均保留原始目标地址，不劫持第三方页面。</p>
+      <h2>网络环境差异</h2>
+      <p>代理服务的实际连接速度与延迟受本地宽带运营商、时段、设备性能、客户端配置及目标网站策略影响。本站提及的线路类型与套餐说明仅供参考。</p>
+    </div>
+  </section>
+</BaseLayout>

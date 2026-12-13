@@ -1,0 +1,152 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { IS_INDEXABLE, SITE } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  solidHeader?: boolean;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  pagefindIgnore?: boolean;
+  preloadHero?: boolean;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  canonical,
+  ogImage = '/images/og-share.jpg',
+  ogType = 'website',
+  solidHeader = false,
+  noindex = false,
+  jsonLd,
+  pagefindIgnore = false,
+  preloadHero = false,
+} = Astro.props;
+
+const canonicalUrl = canonical
+  ? canonical.startsWith('http')
+    ? canonical
+    : `${SITE.url}${canonical}`
+  : `${SITE.url}${Astro.url.pathname}`;
+
+const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE.url}${ogImage}`;
+const allowIndex = IS_INDEXABLE && !noindex;
+const robotsContent = allowIndex ? 'index,follow,max-image-preview:large' : 'noindex,follow';
+
+const defaultGraph = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE.url}/#organization`,
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    logo: `${SITE.url}/logo-mark.svg`,
+    slogan: SITE.slogan,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    url: `${SITE.url}/`,
+    name: SITE.name,
+    description: SITE.description,
+    inLanguage: 'zh-CN',
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+];
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const allSchemas = [...defaultGraph, ...extraSchemas];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <meta name="theme-color" content={SITE.themeColor} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS 订阅`} href="/rss.xml" />
+
+    {preloadHero && (
+      <>
+        <link rel="preload" as="image" href="/images/hero-desktop.webp" media="(min-width: 768px)" />
+        <link rel="preload" as="image" href="/images/hero-mobile.webp" media="(max-width: 767px)" />
+      </>
+    )}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={fullOgImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+
+    <!-- Structured Data -->
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a href="#main-content" class="sr-only">跳到正文内容</a>
+    <Header solidOnLoad={solidHeader} />
+
+    <main id="main-content" data-pagefind-body={pagefindIgnore ? undefined : true} data-pagefind-ignore={pagefindIgnore ? true : undefined}>
+      <slot />
+    </main>
+
+    <Footer />
+
+    <div class="toast-msg" id="toast-msg" role="status" aria-live="polite"></div>
+
+    <script is:inline>
+      (() => {
+        const toast = document.getElementById('toast-msg');
+        let hideTimer;
+        function showToast(msg) {
+          if (!toast) return;
+          toast.textContent = msg;
+          toast.classList.add('is-visible');
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
+        }
+
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest?.('[data-copy-coupon]');
+          if (!btn) return;
+          const code = btn.getAttribute('data-copy-coupon');
+          if (!code) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(
+              () => showToast(`已复制优惠码：${code}`),
+              () => showToast(`请手动复制：${code}`)
+            );
+          } else {
+            showToast(`请手动复制：${code}`);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

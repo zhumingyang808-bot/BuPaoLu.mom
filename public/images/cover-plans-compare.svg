@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <rect width="960" height="540" fill="#0E2638"/>
+  <path d="M0 160C220 90 420 210 660 120C800 68 900 110 960 90" stroke="#43C7B6" stroke-width="2" stroke-opacity="0.22"/>
+  <path d="M0 240C240 160 440 280 720 180C840 140 910 168 960 154" stroke="#F4B95F" stroke-width="1.6" stroke-opacity="0.2"/>
+  <!-- Brass compass rose -->
+  <circle cx="480" cy="270" r="158" fill="#13334B" stroke="#F4B95F" stroke-opacity="0.5" stroke-width="3"/>
+  <circle cx="480" cy="270" r="134" stroke="#D5E9EF" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <path d="M480 126L504 246L624 270L504 294L480 414L456 294L336 270L456 246Z" fill="#17344A" stroke="#43C7B6" stroke-width="2"/>
+  <path d="M480 126L504 246L480 270Z" fill="#F4B95F"/>
+  <path d="M480 414L456 294L480 270Z" fill="#D95B4F"/>
+  <circle cx="480" cy="270" r="16" fill="#0B2034" stroke="#F4B95F" stroke-width="3"/>
+  <!-- Horizon chart markers -->
+  <rect x="130" y="190" width="120" height="72" rx="12" fill="#17344A" stroke="#43C7B6" stroke-opacity="0.35"/>
+  <rect x="150" y="214" width="52" height="8" rx="4" fill="#43C7B6" fill-opacity="0.7"/>
+  <rect x="150" y="232" width="80" height="8" rx="4" fill="#D5E9EF" fill-opacity="0.4"/>
+  <rect x="710" y="290" width="120" height="72" rx="12" fill="#17344A" stroke="#F4B95F" stroke-opacity="0.4"/>
+  <rect x="730" y="314" width="60" height="8" rx="4" fill="#F4B95F" fill-opacity="0.8"/>
+  <rect x="730" y="332" width="80" height="8" rx="4" fill="#D5E9EF" fill-opacity="0.4"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <rect width="960" height="540" fill="#0E2638"/>
+  <!-- Lantern room window overlooking snowy bay -->
+  <path d="M120 420V160C120 80 840 80 840 160V420Z" fill="#0B2034" stroke="#F4B95F" stroke-opacity="0.35" stroke-width="3"/>
+  <path d="M140 290L310 205L490 268L680 198L820 262V370H140Z" fill="#17344A"/>
+  <path d="M220 155C390 102 580 172 780 120" stroke="#43C7B6" stroke-width="18" stroke-opacity="0.2" stroke-linecap="round"/>
+  <!-- Watchman desk -->
+  <rect y="365" width="960" height="175" fill="#1B3040"/>
+  <!-- Brass lamp -->
+  <path d="M270 365V275" stroke="#F4B95F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M220 278L270 236L320 278Z" fill="#F4B95F"/>
+  <circle cx="270" cy="306" r="56" fill="#F4B95F" fill-opacity="0.18"/>
+  <!-- Sea chart & compass -->
+  <rect x="390" y="392" width="320" height="110" rx="8" fill="#FBFAF6" fill-opacity="0.92"/>
+  <path d="M415 446C465 418 520 472 585 436C620 418 655 442 685 432" stroke="#14776F" stroke-width="3" fill="none"/>
+  <circle cx="650" cy="462" r="24" fill="#17344A" stroke="#F4B95F" stroke-width="3"/>
+  <path d="M650 444L656 462L650 480L644 462Z" fill="#D95B4F"/>
+</svg>

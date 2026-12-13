@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS, TOP_SIX_BRANDS } from '../../data/brands/index';
+---
+
+<BaseLayout
+  title="梯子排行榜与机场推荐榜单｜30家品牌价格及套餐对比 - 不跑路"
+  description="不跑路整理 30 家收录机场品牌的套餐价格、流量额度、付款周期与官网入口，固定呈现前六重点推荐快狸、极连云、光年梯、大佬云、光速云与暮光加速。"
+  canonical="/rankings/"
+  solidHeader={true}
+>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="eyebrow">编辑推荐顺序 · 透明对照</div>
+      <h1 class="section-heading">2026稳定机场与梯子参考排行榜</h1>
+      <p class="section-sub">
+        本榜单采用固定编辑展示顺序，前六名为快狸、极连云、光年梯、大佬云、光速云、暮光加速。页面不设虚构评分或速度百分比，重点呈现套餐价格、周期、流量额度与官网入口。
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--moon">
+    <div class="container">
+      <h2 class="font-serif" style="font-size:26px;color:var(--arctic-night);margin:0 0 20px;">前六重点品牌</h2>
+      <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:48px;">
+        {TOP_SIX_BRANDS.map((brand) => (
+          <article style={`display:grid;grid-template-columns:1fr;gap:16px;padding:22px;border-radius:var(--radius-lg);border:1px solid ${brand.rank === 1 ? 'rgba(244,185,95,0.65)' : 'var(--line)'};background:${brand.rank === 1 ? 'linear-gradient(90deg,rgba(244,185,95,0.08) 0%,#fff 40%)' : '#fff'};box-shadow:var(--shadow-soft);`}>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <span style={`font-family:var(--font-serif);font-size:28px;font-weight:700;color:${brand.rank === 1 ? '#a96d12' : 'var(--slate-horizon)'};min-width:42px;`}>
+                  {String(brand.rank).padStart(2, '0')}
+                </span>
+                <span class:list={['brand-emblem', { 'brand-emblem--gold': brand.rank === 1 }]}>{brand.monogram}</span>
+                <div>
+                  <h3 style="margin:0 0 4px;font-family:var(--font-serif);font-size:21px;color:var(--arctic-night);">
+                    {brand.name}
+                    {brand.rank === 1 && <span class="chip chip--gold" style="margin-left:8px;">首位推荐</span>}
+                  </h3>
+                  <div style="font-size:14px;color:var(--ink-muted);">{brand.tagline}</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                {brand.couponCode && (
+                  <button type="button" class="coupon-pill" data-copy-coupon={brand.couponCode}>码：{brand.couponCode}</button>
+                )}
+                <a href={`/reviews/${brand.reviewSlug}/`} class="btn btn--outline btn--sm">深度评测</a>
+                <a href={brand.officialUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn--teal btn--sm">前往官网</a>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:12px;border-top:1px solid #edf2f4;font-size:14px;color:var(--ink-muted);">
+              <span>代表套餐：<strong style="color:var(--arctic-night);">{brand.representativePlan}</strong></span>
+              <span>参考价格：<strong style="color:var(--arctic-night);">¥{brand.representativePrice}/{brand.representativeCycle}</strong></span>
+              {brand.representativeTraffic && <span>流量：<strong style="color:var(--arctic-night);">{brand.representativeTraffic}</strong></span>}
+              {brand.lineInfo && <span>线路：<strong style="color:var(--arctic-night);">{brand.lineInfo}</strong></span>}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <h2 class="font-serif" style="font-size:24px;color:var(--arctic-night);margin:0 0 16px;">其余收录品牌一览（第 07–{BRANDS.length}）</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>序号</th><th>品牌</th><th>代表套餐</th><th>标价 / 周期</th><th>流量</th><th>官网</th></tr>
+          </thead>
+          <tbody>
+            {BRANDS.slice(6).map((b) => (
+              <tr>
+                <td style="font-family:var(--font-mono);color:var(--ink-muted);">{String(b.rank).padStart(2, '0')}</td>
+                <td><strong>{b.name}</strong></td>
+                <td>{b.representativePlan}</td>
+                <td><strong>¥{b.representativePrice}</strong> / {b.representativeCycle}</td>
+                <td>{b.representativeTraffic || '见官网'}</td>
+                <td><a href={b.officialUrl} target="_blank" rel="nofollow sponsored noopener" style="color:var(--deep-teal);font-weight:600;">前往官网 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

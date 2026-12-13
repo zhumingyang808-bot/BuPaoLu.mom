@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <rect width="960" height="540" fill="#0B2034"/>
+  <path d="M0 360L210 295L380 355L610 285L820 342L960 305V400H0Z" fill="#17344A"/>
+  <rect y="365" width="960" height="175" fill="#0E2638"/>
+  <!-- Optical route arcs across sea -->
+  <path d="M160 330C280 140 520 140 660 315" stroke="#43C7B6" stroke-width="3.5" stroke-opacity="0.72" fill="none"/>
+  <path d="M160 330C340 190 620 180 810 318" stroke="#F4B95F" stroke-width="3" stroke-opacity="0.78" stroke-dasharray="8 8" fill="none"/>
+  <path d="M360 340C480 220 690 210 810 318" stroke="#D5E9EF" stroke-width="2" stroke-opacity="0.45" fill="none"/>
+  <!-- Relay headland beacons -->
+  <circle cx="160" cy="330" r="10" fill="#F4B95F"/>
+  <circle cx="160" cy="330" r="24" fill="#F4B95F" fill-opacity="0.18"/>
+  <circle cx="360" cy="340" r="8" fill="#43C7B6"/>
+  <circle cx="660" cy="315" r="9" fill="#43C7B6"/>
+  <circle cx="810" cy="318" r="10" fill="#F4B95F"/>
+  <circle cx="810" cy="318" r="24" fill="#F4B95F" fill-opacity="0.18"/>
+  <!-- Reflections -->
+  <path d="M130 420H220" stroke="#F4B95F" stroke-width="2" stroke-opacity="0.3" stroke-linecap="round"/>
+  <path d="M630 412H710" stroke="#43C7B6" stroke-width="2" stroke-opacity="0.3" stroke-linecap="round"/>
+  <path d="M770 434H850" stroke="#F4B95F" stroke-width="2" stroke-opacity="0.3" stroke-linecap="round"/>
+</svg>

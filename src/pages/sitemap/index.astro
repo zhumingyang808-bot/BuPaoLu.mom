@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+
+const articles = await getCollection('articles');
+const urlOf = (a: (typeof articles)[number]) => {
+  if (a.data.category === 'pillar') return `/${a.id === '2027-guide' ? '2027' : a.id}/`;
+  if (a.id === 'service-status') return '/service-status/';
+  if (a.data.category === 'review') return `/reviews/${a.id}/`;
+  if (a.data.category === 'client') return `/clients/${a.id}/`;
+  if (a.data.category === 'troubleshooting') return `/troubleshooting/${a.id}/`;
+  return `/knowledge/${a.id}/`;
+};
+---
+
+<BaseLayout
+  title={`HTML 网站地图｜${SITE.name}`}
+  description="不跑路全站栏目、专题、品牌评测与信任政策页面导航地图。"
+  canonical="/sitemap/"
+  solidHeader={true}
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="eyebrow">全站索引</div>
+      <h1 class="section-heading">HTML 网站地图</h1>
+      <p class="section-sub">方便读者与爬虫快速浏览本站所有公开栏目与 32 篇正式文章。</p>
+    </div>
+  </section>
+
+  <section class="band band--moon">
+    <div class="container">
+      <div class="grid-3" style="margin-bottom:44px;">
+        <div>
+          <h2 class="font-serif" style="font-size:20px;margin:0 0 12px;">主要栏目</h2>
+          <ul style="line-height:2;padding-left:18px;color:var(--deep-teal);">
+            <li><a href="/">首页</a></li>
+            <li><a href="/airport-recommend/">稳定机场推荐</a></li>
+            <li><a href="/ladder-recommend/">梯子推荐</a></li>
+            <li><a href="/rankings/">机场排行榜</a></li>
+            <li><a href="/brands/">品牌观察档案</a></li>
+            <li><a href="/reviews/">品牌深度评测</a></li>
+            <li><a href="/plans/">套餐价格库</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-serif" style="font-size:20px;margin:0 0 12px;">专题与指南</h2>
+          <ul style="line-height:2;padding-left:18px;color:var(--deep-teal);">
+            <li><a href="/long-term/">长期使用指南</a></li>
+            <li><a href="/avoid-pitfalls/">机场避坑指南</a></li>
+            <li><a href="/service-status/">服务异常识别指南</a></li>
+            <li><a href="/2027/">2027 选购前瞻</a></li>
+            <li><a href="/clients/">客户端教程</a></li>
+            <li><a href="/knowledge/">网络知识库</a></li>
+            <li><a href="/troubleshooting/">故障自查中心</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-serif" style="font-size:20px;margin:0 0 12px;">关于与政策</h2>
+          <ul style="line-height:2;padding-left:18px;color:var(--deep-teal);">
+            <li><a href="/about/">关于我们</a></li>
+            <li><a href="/methodology/">品牌观察方法</a></li>
+            <li><a href="/privacy/">隐私政策</a></li>
+            <li><a href="/terms/">使用条款</a></li>
+            <li><a href="/disclaimer/">免责声明</a></li>
+            <li><a href="/corrections/">内容纠错</a></li>
+            <li><a href="/updates/">更新记录</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="font-serif" style="font-size:22px;margin:0 0 14px;">全部正式文章（{articles.length} 篇）</h2>
+      <ul style="columns:1;line-height:2;padding-left:18px;color:var(--deep-teal);">
+        {articles.sort((a, b) => a.data.order - b.data.order).map((a) => (
+          <li><a href={urlOf(a)}>{a.data.title}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

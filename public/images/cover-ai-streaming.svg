@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B2034"/>
+      <stop offset="55%" stop-color="#17344A"/>
+      <stop offset="100%" stop-color="#10444C"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <!-- Aurora arc -->
+  <path d="M80 280C260 110 520 120 880 240" stroke="#43C7B6" stroke-width="34" stroke-opacity="0.18" stroke-linecap="round"/>
+  <path d="M120 265C300 130 540 136 840 230" stroke="#F4B95F" stroke-width="10" stroke-opacity="0.22" stroke-linecap="round"/>
+  <!-- Minimalist mountains -->
+  <path d="M0 390L210 260L410 355L620 245L830 348L960 280V440H0Z" fill="#0E2638"/>
+  <rect y="390" width="960" height="150" fill="#091A2A"/>
+  <!-- Constellation network nodes -->
+  <g stroke="#43C7B6" stroke-opacity="0.5" stroke-width="1.5">
+    <line x1="220" y1="150" x2="380" y2="110"/>
+    <line x1="380" y1="110" x2="560" y2="145"/>
+    <line x1="560" y1="145" x2="730" y2="108"/>
+    <line x1="380" y1="110" x2="480" y2="210"/>
+    <line x1="560" y1="145" x2="480" y2="210"/>
+  </g>
+  <circle cx="220" cy="150" r="6" fill="#43C7B6"/>
+  <circle cx="380" cy="110" r="8" fill="#F4B95F"/>
+  <circle cx="560" cy="145" r="7" fill="#43C7B6"/>
+  <circle cx="730" cy="108" r="6" fill="#FBFAF6"/>
+  <circle cx="480" cy="210" r="9" fill="#F4B95F"/>
+  <!-- Mirrored light ripples -->
+  <path d="M290 432H670" stroke="#43C7B6" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round"/>
+  <path d="M360 462H600" stroke="#F4B95F" stroke-width="2" stroke-opacity="0.24" stroke-linecap="round"/>
+</svg>

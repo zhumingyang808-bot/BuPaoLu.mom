@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { OBSERVATIONS } from '../../data/observations/index';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`品牌资料与内容更新日志｜${SITE.name}`}
+  description="记录不跑路网站真实的品牌首次建档、套餐口径核对、客户端教程修订与异常信息纠正日志。"
+  canonical="/updates/"
+  solidHeader={true}
+>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="eyebrow">真实记录 · 可追溯</div>
+      <h1 class="section-heading">品牌资料与内容更新日志</h1>
+      <p class="section-sub">仅记录实际发生的建档、核对与实质修订事件，不补造历史价格曲线或过往月份事件。</p>
+    </div>
+  </section>
+
+  <section class="band band--moon">
+    <div class="container" style="max-width:960px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        {OBSERVATIONS.map((obs) => (
+          <article style="padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius-md);background:#fff;box-shadow:var(--shadow-soft);">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px;">
+              <span style="font-family:var(--font-mono);font-size:13px;color:var(--deep-teal);font-weight:700;">{obs.observedAt}</span>
+              <strong style="font-size:16px;color:var(--arctic-night);">{obs.brandName}</strong>
+              <span class="chip chip--teal">{obs.category}</span>
+              <span class="chip">{obs.sourceType}</span>
+            </div>
+            <p style="margin:0 0 6px;font-size:14.5px;color:var(--arctic-night);font-weight:600;">记录内容：{obs.currentValue}</p>
+            <p style="margin:0;font-size:14px;color:var(--ink-muted);line-height:1.7;">{obs.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

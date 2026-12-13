@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout title={`内容纠错与更新反馈｜${SITE.name}`} description="向不跑路提交套餐价格变化、官网入口更新、优惠码失效或教程勘误。" canonical="/corrections/" solidHeader={true}>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container" style="max-width:860px;">
+      <div class="eyebrow">共同维护</div>
+      <h1 class="section-heading">内容纠错与更新反馈</h1>
+    </div>
+  </section>
+  <section class="band band--moon">
+    <div class="container prose" style="max-width:860px;">
+      <p>如果你在使用本站资料时发现套餐价格变动、优惠码失效、客户端发布地址变更或文章表述不够准确，欢迎反馈以下信息：</p>
+      <ul>
+        <li>涉及的品牌名称或页面 URL</li>
+        <li>变化前的记录与你看到的最新信息</li>
+        <li>官方公告或结算页面的可参考说明（请隐藏个人账号、邮箱与订阅密钥）</li>
+      </ul>
+      <blockquote>
+        反馈邮箱：<code>{SITE.contactEmail}</code>（仅用于资料勘误与更新沟通）
+      </blockquote>
+      <p>核实后的变更会同步更新对应品牌档案、套餐价格表，并在<a href="/updates/" style="color:var(--deep-teal);text-decoration:underline;">更新记录</a>中标明修订日期。</p>
+    </div>
+  </section>
+</BaseLayout>

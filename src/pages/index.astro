@@ -1,0 +1,1513 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRANDS, TOP_SIX_BRANDS } from '../data/brands/index';
+import { MONTHLY_PLANS, YEARLY_PLANS, ONETIME_PLANS } from '../data/plans/index';
+import { OBSERVATIONS } from '../data/observations/index';
+import { CLIENTS, AI_STREAMING_PLATFORMS, TROUBLESHOOTING_ITEMS, HOME_FAQS } from '../data/catalog';
+import { SITE } from '../data/site';
+
+const kuaili = TOP_SIX_BRANDS[0];
+const otherTopFive = TOP_SIX_BRANDS.slice(1);
+const initialArchiveBrands = BRANDS.slice(0, 12);
+
+const homeFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: HOME_FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '不跑路 2026 稳定机场参考清单',
+  itemListElement: TOP_SIX_BRANDS.map((brand) => ({
+    '@type': 'ListItem',
+    position: brand.rank,
+    name: brand.name,
+    url: `${SITE.url}/reviews/${brand.reviewSlug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+  canonical="/"
+  preloadHero={true}
+  jsonLd={[homeFaqSchema, itemListSchema]}
+>
+  <!-- =================================================================
+       模块 01｜极地灯塔 Hero（沉浸式夜景 + 极光 + 旋转光束 + 航海日志底栏）
+       ================================================================= -->
+  <section class="hero" aria-label="不跑路主视觉">
+    <div class="hero__media">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/images/hero-mobile.webp" type="image/webp" />
+        <source media="(min-width: 768px)" srcset="/images/hero-desktop.webp" type="image/webp" />
+        <img
+          src="/images/hero-desktop.webp"
+          alt="极地海岸的红白灯塔在星空与青绿色极光下发出温暖金色光束"
+          width="1920"
+          height="1080"
+          class="hero__bg"
+          fetchpriority="high"
+        />
+      </picture>
+      <div class="hero__scrim"></div>
+    </div>
+
+    <div class="hero__aurora" aria-hidden="true">
+      <div class="aurora-wave"></div>
+    </div>
+
+    <div class="hero__beam-layer" aria-hidden="true">
+      <div class="lighthouse-beam"></div>
+    </div>
+
+    <div class="hero__snow" aria-hidden="true"></div>
+
+    <div class="container hero__content">
+      <div class="eyebrow eyebrow--aurora">{SITE.heroEyebrow}</div>
+      <h1 class="hero__title">
+        <span style="color:var(--aurora-teal);">2026梯子推荐</span>与机场深度测评
+        <span class="hero__title-accent">2027年如何选择稳定好用的梯子？</span>
+      </h1>
+      <p class="hero__slogan">{SITE.heroTagline}</p>
+      <p class="hero__intro">{SITE.heroIntro}</p>
+
+      <div class="hero__actions">
+        <a href="/rankings/" class="btn btn--gold">
+          查看梯子推荐排行榜
+        </a>
+        <a href="/reviews/" class="btn btn--glass">
+          阅读机场深度测评
+        </a>
+      </div>
+      <a href="/2027/" class="hero__sublink">
+        2027梯子选购指南 →
+      </a>
+    </div>
+
+    <div class="hero__logstrip">
+      <div class="container logstrip__grid">
+        <div class="logstrip__item">
+          <span class="logstrip__label">已收录品牌</span>
+          <span class="logstrip__value"><strong>{BRANDS.length}</strong> 家独立档案</span>
+        </div>
+        <div class="logstrip__item">
+          <span class="logstrip__label">本期首位推荐</span>
+          <span class="logstrip__value"><strong>快狸</strong> · IEPL/IPLC 专线</span>
+        </div>
+        <div class="logstrip__item">
+          <span class="logstrip__label">代表套餐参考</span>
+          <span class="logstrip__value">小狸基础版 <strong>¥22</strong>/月 · 150GB</span>
+        </div>
+        <div class="logstrip__item">
+          <span class="logstrip__label">资料基准日期</span>
+          <span class="logstrip__value">{SITE.lastUpdated}</span>
+        </div>
+        <div class="logstrip__links">
+          <a href="/brands/">完整品牌档案 →</a>
+          <a href="/plans/">套餐价格库 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Soft polar coast wave transition from dark hero into moon-white body -->
+  <svg class="horizon-divider" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 18C260 44 520 4 820 26C1080 44 1280 14 1440 24V44H0V18Z" fill="#FBFAF6"/>
+  </svg>
+
+  <!-- =================================================================
+       模块 02｜长期使用的三个关键条件（航海图册横向导读）
+       ================================================================= -->
+  <section class="band band--moon" id="principles">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">航海图册 · 选择逻辑</div>
+        <h2 class="section-heading">稳定好用的机场与梯子有哪些</h2>
+        <p class="section-sub">
+          与其寻找不存在的“永远不会出问题”，不如在付款前看清计费周期、线路适配与调整空间，把选择权留在自己手里。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <a href="/plans/" class="principle-card">
+          <div class="principle-card__top">
+            <span class="principle-card__num">01</span>
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="13" stroke="#14776F" stroke-width="1.8" stroke-dasharray="3 3"/>
+              <path d="M16 7l3 7 7 2-7 2-3 7-3-7-7-2 7-2 3-7z" fill="#43C7B6" fill-opacity="0.28" stroke="#14776F" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>看清套餐费用</h3>
+          <p>
+            分开核对月付、年付、一次性流量包与流量重置周期，区分真实应付金额与折算月均成本，避免把不限时总量误当成月流量。
+          </p>
+          <span class="principle-card__link">查看套餐价格对照 →</span>
+        </a>
+
+        <a href="/knowledge/iepl-iplc-relay-direct/" class="principle-card">
+          <div class="principle-card__top">
+            <span class="principle-card__num">02</span>
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M5 24c4-10 10-15 22-16" stroke="#14776F" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="5" cy="24" r="2.8" fill="#F4B95F"/>
+              <circle cx="27" cy="8" r="2.8" fill="#43C7B6"/>
+              <path d="M5 24h22" stroke="#DCE6E8" stroke-width="1.6" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+          <h3>判断线路与设备适配</h3>
+          <p>
+            结合本地宽带运营商、常用地区节点、客户端兼容性以及晚高峰表现评估体验，先确认适合自己的设备环境再考虑续费。
+          </p>
+          <span class="principle-card__link">了解线路与节点差异 →</span>
+        </a>
+
+        <a href="/avoid-pitfalls/" class="principle-card">
+          <div class="principle-card__top">
+            <span class="principle-card__num">03</span>
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 4L28 24H4L16 4Z" stroke="#D95B4F" stroke-width="1.8" fill="#D95B4F" fill-opacity="0.1"/>
+              <path d="M16 12v6M16 21v.5" stroke="#D95B4F" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>保留调整空间</h3>
+          <p>
+            首次接触优先月付，留意续费规则、官网入口与公告渠道。遇到波动先按步骤排查本地与服务异常，始终保持可控的预付预算。
+          </p>
+          <span class="principle-card__link">阅读机场避坑指南 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       模块 03｜本期重点观察品牌（快狸大幅横向档案）
+       ================================================================= -->
+  <section class="band band--mist" id="featured-brand">
+    <div class="container">
+      <div class="section-header section-header--split">
+        <div>
+          <div class="eyebrow">编辑重点观察 · 首位推荐</div>
+          <h2 class="section-heading">重点推荐，先了解这一家</h2>
+        </div>
+        <a href="/reviews/kuaili/" class="btn btn--outline btn--sm">查看快狸完整评测 →</a>
+      </div>
+
+      <div class="spotlight-card">
+        <div class="spotlight-card__bg" aria-hidden="true"></div>
+        <div class="spotlight-card__grid">
+          <div class="spotlight-card__main">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+              <span class="brand-emblem brand-emblem--gold" style="width:58px;height:58px;font-size:24px;">{kuaili.monogram}</span>
+              <div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <h3 class="font-serif" style="margin:0;font-size:clamp(26px,3vw,34px);color:var(--moon-white);">{kuaili.name}</h3>
+                  <span class="chip" style="background:rgba(244,185,95,0.22);color:#F9D99B;border-color:rgba(244,185,95,0.45);">第 01 顺位</span>
+                  <span class="chip" style="background:rgba(67,199,182,0.18);color:#A8EEE4;border-color:rgba(67,199,182,0.35);">2023 年开业资料</span>
+                </div>
+                <div style="font-size:14.5px;color:rgba(213,233,239,0.88);margin-top:4px;">{kuaili.tagline}</div>
+              </div>
+            </div>
+
+            <p style="font-size:15.5px;line-height:1.82;color:rgba(251,250,246,0.88);margin:0 0 20px;max-width:60ch;">
+              {kuaili.summary}
+            </p>
+
+            <div class="spotlight-specs">
+              <div>
+                <span>代表套餐</span>
+                <strong>小狸基础版 · 150GB/月</strong>
+              </div>
+              <div>
+                <span>付款周期 / 价格</span>
+                <strong>月付 ¥22（8折参考 ¥17.6）</strong>
+              </div>
+              <div>
+                <span>线路与倍率</span>
+                <strong>IEPL / IPLC 专线 · 1 倍倍率</strong>
+              </div>
+              <div>
+                <span>设备限制</span>
+                <strong>不限同时在线设备数量</strong>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px;">
+              <a href={kuaili.officialUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn--gold">
+                前往快狸官网
+              </a>
+              <a href="/reviews/kuaili/" class="btn btn--glass">
+                阅读完整评测
+              </a>
+              {kuaili.couponCode && (
+                <button type="button" class="coupon-pill coupon-pill--dark" data-copy-coupon={kuaili.couponCode}>
+                  优惠码 {kuaili.couponCode}（点按复制）
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div class="spotlight-card__tiers">
+            <div style="font-size:13px;font-weight:600;color:var(--beacon-gold);letter-spacing:0.06em;margin-bottom:12px;">
+              快狸主要套餐速览
+            </div>
+            <div class="tier-row">
+              <span>月狸（月付）</span>
+              <strong>66GB · ¥15/月</strong>
+            </div>
+            <div class="tier-row tier-row--active">
+              <span>小狸（月付）</span>
+              <strong>150GB · ¥22/月</strong>
+            </div>
+            <div class="tier-row">
+              <span>森狸（年付）</span>
+              <strong>66GB/月 · ¥120/年</strong>
+            </div>
+            <div class="tier-row">
+              <span>狸王 100G（一次性）</span>
+              <strong>100GB · ¥99</strong>
+            </div>
+            <div class="tier-row">
+              <span>美国静态家宽</span>
+              <strong>500GB · ¥700*</strong>
+            </div>
+            <p style="font-size:12px;color:rgba(213,233,239,0.7);margin:12px 0 0;line-height:1.55;">
+              * 优惠码适用范围及静态家宽计费周期以实际结算页面显示为准。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       模块 04｜稳定机场推荐排行榜（航海日志式纵向品牌名录）
+       ================================================================= -->
+  <section class="band band--moon" id="rankings">
+    <div class="container">
+      <div class="section-header section-header--split">
+        <div>
+          <div class="eyebrow">航海日志名录 · 前六固定顺序</div>
+          <h2 class="section-heading">2026热门梯子推荐排行榜</h2>
+          <p class="section-sub">
+            从套餐价格、流量额度、线路资料和使用条件了解不同机场，选择适合自己的网络服务。首页完整展示前六家，全部 {BRANDS.length} 家已收录至品牌档案。
+          </p>
+        </div>
+        <a href="/rankings/" class="btn btn--outline btn--sm">查看完整榜单说明 →</a>
+      </div>
+
+      <div class="log-ranking">
+        {TOP_SIX_BRANDS.map((brand) => (
+          <article class:list={['rank-row', { 'rank-row--lead': brand.rank === 1 }]}>
+            <div class="rank-row__index">
+              <span class="rank-num">{String(brand.rank).padStart(2, '0')}</span>
+            </div>
+
+            <div class="rank-row__brand">
+              <span class:list={['brand-emblem', { 'brand-emblem--gold': brand.rank === 1 }]}>
+                {brand.monogram}
+              </span>
+              <div>
+                <h3 class="rank-row__name">
+                  <a href={`/reviews/${brand.reviewSlug}/`}>{brand.name}</a>
+                  {brand.rank === 1 && <span class="chip chip--gold">首位推荐</span>}
+                </h3>
+                <p class="rank-row__desc">{brand.tagline}</p>
+              </div>
+            </div>
+
+            <div class="rank-row__meta">
+              <div>
+                <span class="meta-label">代表套餐</span>
+                <span class="meta-val">{brand.representativePlan}</span>
+              </div>
+              <div>
+                <span class="meta-label">价格 / 周期</span>
+                <span class="meta-val">
+                  {brand.representativePrice !== null ? `¥${brand.representativePrice}` : '见官网'}
+                  {brand.representativeCycle !== '未标明' ? ` / ${brand.representativeCycle}` : ''}
+                </span>
+              </div>
+              <div>
+                <span class="meta-label">流量参考</span>
+                <span class="meta-val">{brand.representativeTraffic || '以结算页为准'}</span>
+              </div>
+            </div>
+
+            <div class="rank-row__actions">
+              <a href={`/reviews/${brand.reviewSlug}/`} class="btn btn--outline btn--sm">查看评测</a>
+              <a href={brand.officialUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn--teal btn--sm">
+                官网入口
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <span style="font-size:13.5px;color:var(--ink-muted);">
+          排序说明：前六家为固定编辑推荐展示顺序，不构成速度、在线率或未来经营承诺。
+        </span>
+        <a href="/brands/" style="font-size:14.5px;font-weight:600;color:var(--deep-teal);">
+          浏览全部 {BRANDS.length} 家品牌观察档案 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       模块 05｜机场品牌观察档案（结构化目录 + 手动类型筛选）
+       ================================================================= -->
+  <section class="band band--mist" id="brand-archive">
+    <div class="container">
+      <div class="section-header section-header--split">
+        <div>
+          <div class="eyebrow">本站特色 · 航海记录册</div>
+          <h2 class="section-heading">30家机场品牌档案与套餐对比</h2>
+          <p class="section-sub">
+            将已收录 {BRANDS.length} 家品牌的入门套餐、支付周期、优惠信息与最近复核日期整理成统一档案，方便横向查阅。
+          </p>
+        </div>
+        <div class="filter-pills" role="tablist" aria-label="按套餐类型筛选档案">
+          <button type="button" class="filter-pill is-active" data-archive-filter="all">全部示例</button>
+          <button type="button" class="filter-pill" data-archive-filter="月付">月付</button>
+          <button type="button" class="filter-pill" data-archive-filter="一次性">一次性</button>
+          <button type="button" class="filter-pill" data-archive-filter="top6">前六重点</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>品牌名称</th>
+              <th>代表套餐</th>
+              <th>周期 / 标价</th>
+              <th>流量 / 特点</th>
+              <th>优惠码</th>
+              <th>复核日期</th>
+              <th>入口</th>
+            </tr>
+          </thead>
+          <tbody id="archive-tbody">
+            {initialArchiveBrands.map((brand) => (
+              <tr
+                data-cycle={brand.representativeCycle}
+                data-top6={brand.isTopSix ? 'true' : 'false'}
+              >
+                <td style="font-family:var(--font-mono);color:var(--ink-muted);">{String(brand.rank).padStart(2, '0')}</td>
+                <td>
+                  <strong style="color:var(--arctic-night);">{brand.name}</strong>
+                  {brand.establishedYear && (
+                    <span style="display:block;font-size:12px;color:var(--ink-muted);">{brand.establishedYear} 年开业资料</span>
+                  )}
+                </td>
+                <td>{brand.representativePlan}</td>
+                <td>
+                  <strong>¥{brand.representativePrice}</strong>
+                  <span style="color:var(--ink-muted);font-size:13px;"> / {brand.representativeCycle}</span>
+                </td>
+                <td style="font-size:13.5px;color:var(--ink-muted);">
+                  {brand.representativeTraffic || brand.features[0] || '见结算页'}
+                </td>
+                <td>
+                  {brand.couponCode ? (
+                    <button type="button" class="coupon-pill" data-copy-coupon={brand.couponCode}>
+                      {brand.couponCode}
+                    </button>
+                  ) : (
+                    <span style="color:var(--ink-muted);font-size:13px;">—</span>
+                  )}
+                </td>
+                <td style="font-size:13px;color:var(--ink-muted);white-space:nowrap;">{brand.lastReviewed}</td>
+                <td style="white-space:nowrap;">
+                  <div style="display:flex;gap:10px;align-items:center;">
+                    {brand.hasReview && (
+                      <a href={`/reviews/${brand.reviewSlug}/`} style="font-size:13px;color:var(--deep-teal);font-weight:600;">评测</a>
+                    )}
+                    <a href={brand.officialUrl} target="_blank" rel="nofollow sponsored noopener" style="font-size:13px;color:var(--arctic-night);font-weight:600;">官网 →</a>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:16px;text-align:right;">
+        <a href="/brands/" class="btn btn--outline btn--sm">查看全部 {BRANDS.length} 家品牌档案 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       模块 06｜长期订阅成本与套餐对比（固定顺序：月付 → 年付 → 一次性）
+       ================================================================= -->
+  <section class="band band--moon" id="plans-compare">
+    <div class="container">
+      <div class="section-header section-header--split">
+        <div>
+          <div class="eyebrow">静态价格对照 · 同口径比较</div>
+          <h2 class="section-heading">高性价比梯子与长期订阅成本</h2>
+          <p class="section-sub">
+            按付款周期分组展示：月付 → 年付 → 一次性。以常见入门月付 ¥18–¥25 为例，连续订阅 12 个月总支出约为 ¥216–¥300，具体以官方实时结算页为准。
+          </p>
+        </div>
+        <div class="filter-pills" role="tablist" aria-label="切换套餐周期">
+          <button type="button" class="filter-pill is-active" data-plan-tab="monthly">月付套餐</button>
+          <button type="button" class="filter-pill" data-plan-tab="yearly">年付套餐</button>
+          <button type="button" class="filter-pill" data-plan-tab="onetime">一次性流量</button>
+        </div>
+      </div>
+
+      <div class="plan-panel is-active" data-plan-panel="monthly">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>套餐名称</th>
+                <th>实际月付</th>
+                <th>连续 12 个月示例</th>
+                <th>流量额度</th>
+                <th>重置与规则</th>
+                <th>入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MONTHLY_PLANS.slice(0, 10).map((p) => (
+                <tr>
+                  <td><strong>{p.brandName}</strong></td>
+                  <td>{p.planName}</td>
+                  <td><strong>¥{p.price}</strong>/月</td>
+                  <td style="color:var(--ink-muted);">约 ¥{Math.round(p.price * 12)}/年</td>
+                  <td>{p.traffic}</td>
+                  <td style="font-size:13.5px;color:var(--ink-muted);">{p.resetRule}</td>
+                  <td>
+                    <a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn--outline btn--sm">官网</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="plan-panel" data-plan-panel="yearly" hidden>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>套餐名称</th>
+                <th>实际年付</th>
+                <th>月均折算</th>
+                <th>流量额度</th>
+                <th>备注说明</th>
+                <th>入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              {YEARLY_PLANS.map((p) => (
+                <tr>
+                  <td><strong>{p.brandName}</strong></td>
+                  <td>{p.planName}</td>
+                  <td><strong>¥{p.price}</strong>/年</td>
+                  <td style="color:var(--deep-teal);font-weight:600;">约 ¥{(p.price / 12).toFixed(2)}/月</td>
+                  <td>{p.traffic}</td>
+                  <td style="font-size:13.5px;color:var(--ink-muted);">{p.note || p.resetRule}</td>
+                  <td>
+                    <a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn--outline btn--sm">官网</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="plan-panel" data-plan-panel="onetime" hidden>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>套餐名称</th>
+                <th>一次性金额</th>
+                <th>流量总额</th>
+                <th>有效期与重置</th>
+                <th>入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ONETIME_PLANS.map((p) => (
+                <tr>
+                  <td><strong>{p.brandName}</strong></td>
+                  <td>{p.planName}</td>
+                  <td><strong>¥{p.price}</strong></td>
+                  <td>{p.traffic}</td>
+                  <td style="font-size:13.5px;color:var(--ink-muted);">{p.resetRule}</td>
+                  <td>
+                    <a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn--outline btn--sm">官网</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;font-size:13px;color:var(--ink-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <span>说明：连续 12 个月示例按单月原价 × 12 计算，不等同于官方年付优惠价；一次性流量包不可与按月刷新套餐直接混排比较。</span>
+        <a href="/plans/" style="color:var(--deep-teal);font-weight:600;">进入完整套餐价格库 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       模块 07｜机场避坑与风险观察（AI 生成风雪灯塔插画图文分栏）
+       ================================================================= -->
+  <section class="band band--mist" id="risk-watch">
+    <div class="container">
+      <div class="story-split">
+        <div class="story-split__media">
+          <img
+            src="/images/cover-avoid-pitfalls.webp"
+            alt="风雪中的红白极地灯塔点亮海面与礁石，象征在波动中保持清晰判断"
+            width="1400"
+            height="788"
+            loading="lazy"
+          />
+        </div>
+        <div class="story-split__body">
+          <div class="eyebrow">避坑与风险观察</div>
+          <h2 class="section-heading">如何判断机场是否值得长期使用</h2>
+          <p style="font-size:15.5px;line-height:1.82;color:var(--ink-muted);margin:0 0 18px;">
+            单次官网无法访问或节点超时，并不直接等于服务停止。学会区分本地宽带异常、域名更换、计划维护和持续失联，能减少不必要的慌乱与误判。
+          </p>
+          <ul class="check-list">
+            <li>先切换手机 4G/5G 热点，区分本地 DNS/路由问题与服务问题</li>
+            <li>对比订阅更新日志、公告渠道与多个地区节点的超时情况</li>
+            <li>年付之前核对流量重置周期、倍率说明与可用客户端</li>
+            <li>遇到长期多渠道失联且订阅持续失效时，及时暂停续费</li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;">
+            <a href="/service-status/" class="btn btn--teal">服务异常识别指南</a>
+            <a href="/avoid-pitfalls/" class="btn btn--outline">阅读避坑全篇</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       模块 08｜2027 长期机场选购专题（AI 生成雪山日出横幅）
+       ================================================================= -->
+  <section class="band band--moon" id="guide-2027">
+    <div class="container">
+      <div class="banner-2027">
+        <img
+          src="/images/banner-2027-sunrise.webp"
+          alt="极地雪山日出与宁静峡湾远处的灯塔剪影，迎接2027长期网络规划"
+          width="1600"
+          height="900"
+          loading="lazy"
+          class="banner-2027__img"
+        />
+        <div class="banner-2027__scrim"></div>
+        <div class="banner-2027__content">
+          <div class="eyebrow eyebrow--gold">2027 选购前瞻 · 跨年规划</div>
+          <h2 class="font-serif" style="font-size:clamp(26px,3.2vw,40px);line-height:1.28;color:var(--moon-white);margin:0 0 14px;max-width:22ch;">
+            2027梯子推荐与选购指南
+          </h2>
+          <p style="font-size:15.5px;line-height:1.8;color:rgba(251,250,246,0.9);max-width:56ch;margin:0 0 24px;">
+            站在 2026 年底规划新一年的网络订阅：合理估算流量需求、核对跨年付费边界、保持客户端处于活跃维护分支，并为重要办公场景留好备用方案。
+          </p>
+          <a href="/2027/" class="btn btn--gold">浏览 2027 选购前瞻 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       模块 09｜品牌深度评测（不对称精选：1 篇重点 + 5 篇紧凑行）
+       ================================================================= -->
+  <section class="band band--mist" id="reviews">
+    <div class="container">
+      <div class="section-header section-header--split">
+        <div>
+          <div class="eyebrow">品牌深度评测</div>
+          <h2 class="section-heading">热门梯子深度测评与使用分析</h2>
+        </div>
+        <a href="/reviews/" class="btn btn--outline btn--sm">查看全部评测 →</a>
+      </div>
+
+      <div class="reviews-layout">
+        <a href="/reviews/kuaili/" class="review-lead">
+          <img
+            src="/images/cover-airport-recommend.svg"
+            alt="快狸机场评测封面"
+            width="960"
+            height="540"
+            loading="lazy"
+          />
+          <div class="review-lead__body">
+            <span class="chip chip--gold">重点深评 · 01</span>
+            <h3>快狸机场评测：套餐结构、流量费用与长期使用建议</h3>
+            <p>
+              完整拆解月狸、小狸、灵狸、天狸、森狸年付、狸王永久流量包与美国静态家宽八款产品，计算不同预算下的单月与全年实际成本。
+            </p>
+            <div class="review-lead__meta">
+              <span>代表价：¥22/月 · 150GB</span>
+              <span>更新：2026-12-13</span>
+            </div>
+          </div>
+        </a>
+
+        <div class="review-list">
+          {otherTopFive.map((brand) => (
+            <a href={`/reviews/${brand.reviewSlug}/`} class="review-compact">
+              <span class="brand-emblem" style="width:44px;height:44px;font-size:17px;">{brand.monogram}</span>
+              <div style="min-width:0;flex:1;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:16px;color:var(--arctic-night);">{brand.name}评测</strong>
+                  <span style="font-size:12.5px;color:var(--deep-teal);font-weight:600;">
+                    ¥{brand.representativePrice}/{brand.representativeCycle}
+                  </span>
+                </div>
+                <p style="margin:4px 0 0;font-size:13.5px;color:var(--ink-muted);line-height:1.55;">
+                  {brand.tagline}
+                </p>
+              </div>
+              <span aria-hidden="true" style="color:var(--deep-teal);font-size:18px;flex-shrink:0;">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       模块 10｜客户端与设备使用指南
+       ================================================================= -->
+  <section class="band band--moon" id="clients">
+    <div class="container">
+      <div class="section-header section-header--split">
+        <div>
+          <div class="eyebrow">多平台软件目录</div>
+          <h2 class="section-heading">手机与电脑梯子客户端教程</h2>
+          <p class="section-sub">区分图形界面客户端与代理核心，优先使用活跃维护的官方发布渠道。</p>
+        </div>
+        <a href="/clients/" class="btn btn--outline btn--sm">进入客户端中心 →</a>
+      </div>
+
+      <div class="grid-3">
+        {CLIENTS.map((client) => (
+          <a href={client.tutorialHref} class="client-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span class="client-monogram">{client.monogram}</span>
+                <div>
+                  <h3 style="margin:0;font-size:17px;color:var(--arctic-night);">{client.name}</h3>
+                  <span style="font-size:12px;color:var(--deep-teal);font-weight:600;">{client.type}</span>
+                </div>
+              </div>
+              <span class="chip">{client.status}</span>
+            </div>
+            <p style="font-size:14px;color:var(--ink-muted);line-height:1.68;margin:0 0 12px;">
+              {client.desc}
+            </p>
+            <div style="font-size:12.5px;color:var(--arctic-night);font-weight:600;">
+              支持：{client.platforms.join(' · ')}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       模块 11｜AI 与海外流媒体
+       ================================================================= -->
+  <section class="band band--mist" id="ai-streaming">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">典型使用场景</div>
+        <h2 class="section-heading">ChatGPT、Gemini与海外流媒体网络指南</h2>
+        <p class="section-sub">不同平台对出口地区、IP 干净度与晚高峰带宽有不同敏感度，建议根据常用场景搭配节点。</p>
+      </div>
+
+      <div class="grid-3">
+        {AI_STREAMING_PLATFORMS.map((p) => (
+          <a href={p.href} class="platform-row">
+            <span class="platform-badge" style={`background:${p.color};`}>{p.abbr}</span>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <strong style="font-size:16px;color:var(--arctic-night);">{p.name}</strong>
+                <span style="font-size:11.5px;color:var(--ink-muted);">{p.group}</span>
+              </div>
+              <p style="margin:4px 0 0;font-size:13.5px;color:var(--ink-muted);line-height:1.58;">{p.requirement}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       模块 12｜网络故障自查中心（AI 生成夜间港湾码头 + 展开式排查清单）
+       ================================================================= -->
+  <section class="band band--moon" id="troubleshooting-hub">
+    <div class="container">
+      <div class="story-split story-split--reverse">
+        <div class="story-split__media">
+          <img
+            src="/images/cover-troubleshooting.webp"
+            alt="夜间极地港湾码头亮着温暖提灯，象征清晰的逐步排查思路"
+            width="1400"
+            height="788"
+            loading="lazy"
+          />
+        </div>
+        <div class="story-split__body">
+          <div class="eyebrow">特色栏目 · 逐步排查</div>
+          <h2 class="section-heading">梯子连接失败与常见故障排查</h2>
+          <p style="font-size:15px;color:var(--ink-muted);margin:0 0 18px;">
+            点击常见现象查看优先检查顺序，无需输入账号或订阅密钥即可自行定位问题。
+          </p>
+
+          <div class="faq-list">
+            {TROUBLESHOOTING_ITEMS.map((item) => (
+              <details class="faq-item">
+                <summary style="padding:13px 16px;font-size:15px;">{item.title}</summary>
+                <div class="faq-item__body" style="padding:0 16px 14px;font-size:14px;">
+                  <p style="margin:0 0 6px;">{item.summary}</p>
+                  <p style="margin:0 0 8px;color:var(--deep-teal);font-weight:600;">排查顺序：{item.checkStep}</p>
+                  <a href={item.href} style="color:var(--arctic-night);font-weight:600;text-decoration:underline;">查看完整排查教程 →</a>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       模块 13｜品牌资料与更新日志（真实首次建档时间线）
+       ================================================================= -->
+  <section class="band band--mist" id="updates">
+    <div class="container">
+      <div class="section-header section-header--split">
+        <div>
+          <div class="eyebrow">真实记录 · 无补造历史</div>
+          <h2 class="section-heading">品牌资料与更新日志</h2>
+        </div>
+        <a href="/updates/" class="btn btn--outline btn--sm">查看全部更新记录 →</a>
+      </div>
+
+      <div class="timeline-list">
+        {OBSERVATIONS.slice(0, 5).map((obs) => (
+          <div class="timeline-item">
+            <div class="timeline-item__date">{obs.observedAt}</div>
+            <div class="timeline-item__dot" aria-hidden="true"></div>
+            <div class="timeline-item__body">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px;">
+                <strong style="color:var(--arctic-night);font-size:15.5px;">{obs.brandName}</strong>
+                <span class="chip chip--teal">{obs.category}</span>
+                <span style="font-size:12.5px;color:var(--ink-muted);">{obs.sourceType}</span>
+              </div>
+              <p style="margin:0;font-size:14.5px;color:var(--ink-muted);line-height:1.68;">{obs.summary}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       模块 14｜最新文章与网络知识（主内容 72% + 辅助栏 28%）
+       ================================================================= -->
+  <section class="band band--moon" id="latest-knowledge">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">系统阅读 · 专题入口</div>
+        <h2 class="section-heading">最新文章与网络知识</h2>
+      </div>
+
+      <div class="article-shell">
+        <div class="knowledge-feed">
+          <a href="/airport-recommend/" class="feed-row">
+            <span class="chip chip--gold">核心专题</span>
+            <h3>稳定机场推荐：如何从套餐、线路和品牌资料选择长期使用的机场</h3>
+            <p>建立一套可复核的选择框架，覆盖预算、周期、线路与前六重点品牌对照。</p>
+          </a>
+          <a href="/ladder-recommend/" class="feed-row">
+            <span class="chip chip--teal">核心专题</span>
+            <h3>好用的梯子怎么选？手机、电脑和长期使用需求完整指南</h3>
+            <p>针对 Windows、macOS、iPhone 与 Android 用户的不同场景组合建议。</p>
+          </a>
+          <a href="/long-term/" class="feed-row">
+            <span class="chip chip--teal">长期使用</span>
+            <h3>机场长期使用指南：月付、年付、一次性套餐与续费风险</h3>
+            <p>用清晰账本拆解不同付款周期的真实年度支出与调整成本。</p>
+          </a>
+          <a href="/knowledge/iepl-iplc-relay-direct/" class="feed-row">
+            <span class="chip">网络知识</span>
+            <h3>IEPL、IPLC、中转与直连线路有什么区别</h3>
+            <p>看懂常见线路名词背后的路由差异，理性评估晚高峰体验。</p>
+          </a>
+          <a href="/clients/clash-verge-rev/" class="feed-row">
+            <span class="chip">客户端教程</span>
+            <h3>Clash Verge Rev 使用教程：订阅导入、节点选择与配置更新</h3>
+            <p>从获取官方版本到订阅更新与分流切换的完整上手步骤。</p>
+          </a>
+          <a href="/troubleshooting/evening-peak-slowdown/" class="feed-row">
+            <span class="chip chip--red">故障排查</span>
+            <h3>晚高峰机场速度变慢怎么办？移动、电信、联通排查思路</h3>
+            <p>理解 20:00–23:00 波动成因，快速对比节点、运营商与本地设置。</p>
+          </a>
+        </div>
+
+        <aside class="home-sidebar">
+          <div class="side-box">
+            <h3>长期使用必读</h3>
+            <ul>
+              <li><a href="/knowledge/monthly-vs-yearly/">月付和年付一年成本对比 →</a></li>
+              <li><a href="/knowledge/unlimited-time-plans/">不限时流量包使用限制 →</a></li>
+              <li><a href="/knowledge/traffic-100-200-500gb/">100 / 200 / 500GB 怎么选 →</a></li>
+              <li><a href="/knowledge/veteran-airport-stability/">老牌机场一定更稳定吗？ →</a></li>
+              <li><a href="/knowledge/traffic-multiplier-guide/">流量倍率如何计算？ →</a></li>
+            </ul>
+          </div>
+          <div class="side-box side-box--tint">
+            <h3>快速查找</h3>
+            <p style="font-size:13.5px;color:var(--ink-muted);margin:0 0 12px;line-height:1.6;">
+              支持检索品牌名、优惠码、客户端名称与常见报错问题。
+            </p>
+            <a href="/search/" class="btn btn--teal btn--sm" style="width:100%;">打开站内搜索</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       模块 15｜首页 FAQ（12 个高价值问题）
+       ================================================================= -->
+  <section class="band band--mist" id="faq">
+    <div class="container" style="max-width:960px;">
+      <div class="section-header" style="text-align:center;align-items:center;">
+        <div class="eyebrow">常见问题解答</div>
+        <h2 class="section-heading">梯子推荐常见问题</h2>
+      </div>
+
+      <div class="faq-list">
+        {HOME_FAQS.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <div class="faq-item__body">{item.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <style>
+    /* Home-specific bespoke editorial layout rules */
+    .principle-card {
+      display: flex;
+      flex-direction: column;
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.24s var(--ease-out), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .principle-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(20, 119, 111, 0.35);
+      box-shadow: var(--shadow-card);
+    }
+    .principle-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .principle-card__num {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--deep-teal);
+    }
+    .principle-card h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin: 0 0 10px;
+      color: var(--arctic-night);
+    }
+    .principle-card p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.75;
+      margin: 0 0 16px;
+      flex: 1;
+    }
+    .principle-card__link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--deep-teal);
+    }
+
+    /* Featured Spotlight (Kuaili) */
+    .spotlight-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: linear-gradient(125deg, #0B2034 0%, #17344A 62%, #184253 100%);
+      color: var(--moon-white);
+      box-shadow: var(--shadow-float);
+      border: 1px solid rgba(67, 199, 182, 0.22);
+    }
+    .spotlight-card__bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 46% 60% at 88% 20%, rgba(67, 199, 182, 0.2) 0%, transparent 70%),
+        radial-gradient(ellipse 35% 40% at 15% 88%, rgba(244, 185, 95, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .spotlight-card__grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 28px 22px;
+    }
+    @media (min-width: 960px) {
+      .spotlight-card__grid {
+        grid-template-columns: 1.45fr 1fr;
+        padding: 40px 42px;
+        align-items: center;
+      }
+    }
+    .spotlight-specs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(213, 233, 239, 0.16);
+    }
+    @media (min-width: 600px) {
+      .spotlight-specs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .spotlight-specs span {
+      display: block;
+      font-size: 12px;
+      color: rgba(213, 233, 239, 0.68);
+    }
+    .spotlight-specs strong {
+      font-size: 14.5px;
+      color: var(--moon-white);
+    }
+    .spotlight-card__tiers {
+      background: rgba(8, 23, 38, 0.56);
+      border: 1px solid rgba(213, 233, 239, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+    }
+    .tier-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(213, 233, 239, 0.1);
+      font-size: 14px;
+    }
+    .tier-row:last-of-type {
+      border-bottom: 0;
+    }
+    .tier-row span {
+      color: rgba(213, 233, 239, 0.85);
+    }
+    .tier-row strong {
+      color: var(--moon-white);
+    }
+    .tier-row--active strong {
+      color: var(--beacon-gold);
+    }
+
+    /* Nautical-logbook Ranking Rows */
+    .log-ranking {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .rank-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .rank-row:hover {
+      transform: translateY(-2px);
+      border-color: rgba(20, 119, 111, 0.35);
+    }
+    .rank-row--lead {
+      border-color: rgba(244, 185, 95, 0.6);
+      background: linear-gradient(90deg, rgba(244, 185, 95, 0.08) 0%, #ffffff 36%);
+    }
+    @media (min-width: 1024px) {
+      .rank-row {
+        grid-template-columns: 52px 1.4fr 1.35fr auto;
+        gap: 22px;
+      }
+    }
+    .rank-num {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--slate-horizon);
+    }
+    .rank-row--lead .rank-num {
+      color: #a96d12;
+    }
+    .rank-row__brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .rank-row__name {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--arctic-night);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rank-row__desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .rank-row__meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 12px;
+    }
+    @media (min-width: 560px) {
+      .rank-row__meta {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .meta-label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .meta-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--arctic-night);
+    }
+    .rank-row__actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Filter Pills */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-pill {
+      min-height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid #c5d6dc;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .filter-pill.is-active {
+      background: var(--arctic-night);
+      color: var(--moon-white);
+      border-color: var(--arctic-night);
+    }
+
+    /* Story Split */
+    .story-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 960px) {
+      .story-split {
+        grid-template-columns: 1.05fr 1fr;
+        gap: 44px;
+      }
+      .story-split--reverse .story-split__media {
+        order: 2;
+      }
+    }
+    .story-split__media {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+    }
+    .story-split__media img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .check-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .check-list li {
+      padding-left: 24px;
+      position: relative;
+    }
+    .check-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--deep-teal);
+    }
+
+    /* 2027 Banner */
+    .banner-2027 {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      box-shadow: var(--shadow-float);
+    }
+    .banner-2027__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .banner-2027__scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(11, 32, 52, 0.86) 0%, rgba(11, 32, 52, 0.52) 55%, rgba(11, 32, 52, 0.16) 100%);
+    }
+    .banner-2027__content {
+      position: relative;
+      z-index: 2;
+      padding: 40px 26px;
+    }
+    @media (min-width: 768px) {
+      .banner-2027__content {
+        padding: 54px 48px;
+      }
+    }
+
+    /* Asymmetric Reviews Layout */
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 980px) {
+      .reviews-layout {
+        grid-template-columns: 1.05fr 1fr;
+      }
+    }
+    .review-lead {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+    .review-lead img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .review-lead__body {
+      padding: 24px;
+    }
+    .review-lead__body h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1.38;
+      margin: 12px 0 10px;
+      color: var(--arctic-night);
+    }
+    .review-lead__body p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.75;
+      margin: 0 0 16px;
+    }
+    .review-lead__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--deep-teal);
+      font-weight: 600;
+    }
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .review-compact {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: #fff;
+      border: 1px solid var(--line);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .review-compact:hover {
+      border-color: rgba(20, 119, 111, 0.38);
+      transform: translateX(3px);
+    }
+
+    /* Clients */
+    .client-card {
+      display: block;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .client-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(20, 119, 111, 0.35);
+    }
+    .client-monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--arctic-night);
+      color: var(--aurora-teal);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* AI & Streaming */
+    .platform-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .platform-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Timeline */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px 18px;
+      padding: 16px 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      align-items: start;
+    }
+    @media (min-width: 768px) {
+      .timeline-item {
+        grid-template-columns: 110px 14px 1fr;
+        align-items: center;
+      }
+    }
+    .timeline-item__date {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--deep-teal);
+      font-weight: 600;
+    }
+    .timeline-item__dot {
+      display: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--aurora-teal);
+    }
+    @media (min-width: 768px) {
+      .timeline-item__dot {
+        display: block;
+      }
+    }
+
+    /* Knowledge Feed + Sidebar */
+    .knowledge-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .feed-row {
+      display: block;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: #fff;
+      border: 1px solid var(--line);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .feed-row:hover {
+      border-color: rgba(20, 119, 111, 0.4);
+      transform: translateX(3px);
+    }
+    .feed-row h3 {
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      margin: 8px 0 6px;
+      color: var(--arctic-night);
+    }
+    .feed-row p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .home-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .side-box {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .side-box--tint {
+      background: var(--snow-mist);
+    }
+    .side-box h3 {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--arctic-night);
+      margin: 0 0 12px;
+    }
+    .side-box ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .side-box a {
+      color: var(--ink);
+    }
+    .side-box a:hover {
+      color: var(--deep-teal);
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      // Archive filter
+      const archiveBtns = document.querySelectorAll('[data-archive-filter]');
+      const archiveRows = document.querySelectorAll('#archive-tbody tr');
+      archiveBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          archiveBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const mode = btn.getAttribute('data-archive-filter');
+          archiveRows.forEach((row) => {
+            const cycle = row.getAttribute('data-cycle');
+            const isTop6 = row.getAttribute('data-top6') === 'true';
+            const show =
+              mode === 'all' ||
+              (mode === 'top6' && isTop6) ||
+              cycle === mode;
+            row.style.display = show ? '' : 'none';
+          });
+        });
+      });
+
+      // Plan cycle switcher (fixed order: 月付 -> 年付 -> 一次性)
+      const tabBtns = document.querySelectorAll('[data-plan-tab]');
+      const panels = document.querySelectorAll('[data-plan-panel]');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-plan-tab');
+          tabBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          panels.forEach((p) => {
+            const match = p.getAttribute('data-plan-panel') === target;
+            p.classList.toggle('is-active', match);
+            p.hidden = !match;
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

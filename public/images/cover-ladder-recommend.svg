@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B2034"/>
+      <stop offset="65%" stop-color="#1A3E59"/>
+      <stop offset="100%" stop-color="#275570"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13334B"/>
+      <stop offset="100%" stop-color="#081726"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <circle cx="770" cy="110" r="95" fill="#F4B95F" fill-opacity="0.1"/>
+  <path d="M80 120C240 50 410 150 580 78C720 20 820 80 920 48" stroke="#43C7B6" stroke-width="24" stroke-opacity="0.14" stroke-linecap="round"/>
+  <path d="M0 300L190 218L360 288L540 232L760 285L960 220V320H0V300Z" fill="#17344A"/>
+  <rect y="318" width="960" height="222" fill="url(#water)"/>
+  <!-- Horizon beacon -->
+  <circle cx="804" cy="236" r="5" fill="#F4B95F"/>
+  <path d="M804 236L520 198L520 250Z" fill="#F4B95F" fill-opacity="0.22"/>
+  <path d="M804 236L818 286H790Z" fill="#FBFAF6" fill-opacity="0.65"/>
+  <!-- Graceful returning sailboat -->
+  <path d="M295 395C350 432 455 432 515 392L492 384H315L295 395Z" fill="#233F52"/>
+  <path d="M398 205V386" stroke="#D5E9EF" stroke-width="3.5"/>
+  <path d="M398 214L492 374H398Z" fill="#FBFAF6" fill-opacity="0.92"/>
+  <path d="M392 248L326 374H392Z" fill="#D5E9EF" fill-opacity="0.72"/>
+  <!-- Water reflections -->
+  <path d="M300 442H500" stroke="#43C7B6" stroke-width="2" stroke-opacity="0.32" stroke-linecap="round"/>
+  <path d="M340 462H468" stroke="#F4B95F" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+  <path d="M620 356H835" stroke="#F4B95F" stroke-width="2.5" stroke-opacity="0.28" stroke-linecap="round"/>
+  <!-- Compass star -->
+  <path d="M180 120L185 138L203 143L185 148L180 166L175 148L157 143L175 138L180 120Z" fill="#F4B95F" fill-opacity="0.78"/>
+</svg>

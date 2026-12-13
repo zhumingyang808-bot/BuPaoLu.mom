@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <rect width="960" height="540" fill="#0B2034"/>
+  <radialGradient id="g" cx="50%" cy="40%" r="55%">
+    <stop offset="0%" stop-color="#1E4B63"/>
+    <stop offset="100%" stop-color="#0B2034"/>
+  </radialGradient>
+  <rect width="960" height="540" fill="url(#g)"/>
+  <!-- Nautical grid lines -->
+  <g stroke="#43C7B6" stroke-opacity="0.14" stroke-width="1">
+    <circle cx="480" cy="270" r="140"/>
+    <circle cx="480" cy="270" r="230"/>
+    <line x1="0" y1="270" x2="960" y2="270"/>
+    <line x1="480" y1="0" x2="480" y2="540"/>
+  </g>
+  <!-- Open nautical logbook -->
+  <path d="M240 165L480 185L720 165V385L480 405L240 385Z" fill="#17344A" stroke="#43C7B6" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M258 182L474 200V386L258 368Z" fill="#FBFAF6"/>
+  <path d="M702 182L486 200V386L702 368Z" fill="#EEF5F7"/>
+  <!-- Log lines -->
+  <g stroke="#536876" stroke-opacity="0.32" stroke-width="3" stroke-linecap="round">
+    <line x1="290" y1="226" x2="442" y2="238"/>
+    <line x1="290" y1="256" x2="424" y2="266"/>
+    <line x1="290" y1="286" x2="442" y2="298"/>
+    <line x1="290" y1="316" x2="398" y2="324"/>
+    <line x1="518" y1="238" x2="668" y2="226"/>
+    <line x1="518" y1="268" x2="646" y2="258"/>
+    <line x1="518" y1="298" x2="668" y2="286"/>
+  </g>
+  <!-- Gold bookmark ribbon & North Star -->
+  <path d="M476 184H484V430L480 416L476 430Z" fill="#F4B95F"/>
+  <path d="M590 318L600 342L624 352L600 362L590 386L580 362L556 352L580 342L590 318Z" fill="#14776F" fill-opacity="0.85"/>
+  <!-- Brass pin -->
+  <circle cx="330" cy="202" r="8" fill="#D95B4F"/>
+  <circle cx="630" cy="202" r="8" fill="#F4B95F"/>
+</svg>

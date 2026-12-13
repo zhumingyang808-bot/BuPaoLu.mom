@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout title={`关于我们｜${SITE.name}`} description="了解不跑路博客的品牌含义、服务范围、长期观察方法与内容边界。" canonical="/about/" solidHeader={true}>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container" style="max-width:860px;">
+      <div class="eyebrow">品牌信任中心</div>
+      <h1 class="section-heading">关于「不跑路」</h1>
+      <p class="section-sub">选得安心，用得长久。</p>
+    </div>
+  </section>
+  <section class="band band--moon">
+    <div class="container prose" style="max-width:860px;">
+      <figure style="margin:0 0 28px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line);">
+        <img src="/images/cover-about.svg" alt="灯塔守望室中的航海日志与指南针" width="960" height="540" style="width:100%;" />
+      </figure>
+      <h2>为什么叫「不跑路」？</h2>
+      <p>「不跑路」表达的是广大网络用户在选购机场与梯子时最朴素的期待：花出去的预算能换来相对稳定的服务，遇到波动有清晰的排查路径，不必频繁折腾换家。</p>
+      <p>需要坦诚说明的是，本站名称<strong>不构成对任何机场服务商未来持续经营的保证</strong>。任何网络服务都可能面临线路调整、政策变化或经营变动，本站希望通过透明的资料整理、同口径价格比较和理性排查方法，帮助你降低盲目投入带来的风险。</p>
+      <h2>我们的服务范围与内容重心</h2>
+      <ul>
+        <li><strong>机场品牌观察档案</strong>：持续归档 30 家收录品牌的入门套餐、付款周期、流量规则与官网入口。</li>
+        <li><strong>长期成本与选购指南</strong>：分开呈现月付、年付与一次性流量包，用清晰算账减少误解。</li>
+        <li><strong>客户端与网络知识</strong>：区分图形界面客户端、代理核心与服务商自研应用，提供可复用的配置步骤。</li>
+        <li><strong>服务异常识别与排查</strong>：帮助用户区分本地网络问题、域名变动、短时维护与持续异常。</li>
+      </ul>
+      <h2>如何联系或提交更正</h2>
+      <p>如你发现品牌套餐、价格、优惠码或客户端说明有变化，欢迎前往<a href="/corrections/" style="color:var(--deep-teal);text-decoration:underline;">内容纠错页面</a>了解反馈方式。核实后的调整将同步记录在<a href="/updates/" style="color:var(--deep-teal);text-decoration:underline;">更新记录</a>中。</p>
+    </div>
+  </section>
+</BaseLayout>

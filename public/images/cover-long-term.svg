@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B2034"/>
+      <stop offset="52%" stop-color="#17344A"/>
+      <stop offset="100%" stop-color="#275068"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="68%" cy="62%" r="36%">
+      <stop offset="0%" stop-color="#F4B95F" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#F4B95F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <path d="M60 110C260 40 440 140 660 66C790 22 890 70 960 48" stroke="#43C7B6" stroke-width="26" stroke-opacity="0.16" stroke-linecap="round"/>
+  <path d="M0 320L160 224L320 295L510 212L720 292L960 232V380H0Z" fill="#183A52"/>
+  <rect y="365" width="960" height="175" fill="#0E2638"/>
+  <!-- Snowy shore -->
+  <path d="M410 375C500 330 700 320 960 358V430H390Z" fill="#D5E9EF" fill-opacity="0.22"/>
+  <rect width="960" height="540" fill="url(#warm)"/>
+  <!-- Warm Nordic cabin -->
+  <rect x="570" y="294" width="150" height="82" rx="4" fill="#1B3040"/>
+  <path d="M554 300L645 240L736 300H554Z" fill="#2A4457"/>
+  <path d="M560 296L645 242L730 296" stroke="#EEF5F7" stroke-width="5" stroke-opacity="0.65" stroke-linecap="round"/>
+  <!-- Chimney & gentle smoke -->
+  <rect x="688" y="246" width="16" height="32" fill="#243848"/>
+  <path d="M696 242C692 222 710 212 706 188C704 174 718 164 714 148" stroke="#D5E9EF" stroke-width="6" stroke-opacity="0.22" stroke-linecap="round"/>
+  <!-- Glowing windows -->
+  <rect x="594" y="318" width="38" height="32" rx="3" fill="#F4B95F"/>
+  <rect x="658" y="318" width="38" height="32" rx="3" fill="#F4B95F"/>
+  <line x1="613" y1="318" x2="613" y2="350" stroke="#243848" stroke-width="2.5"/>
+  <line x1="677" y1="318" x2="677" y2="350" stroke="#243848" stroke-width="2.5"/>
+  <!-- Window reflection on snow & water -->
+  <ellipse cx="642" cy="428" rx="96" ry="11" fill="#F4B95F" fill-opacity="0.28"/>
+  <ellipse cx="642" cy="462" rx="64" ry="7" fill="#F4B95F" fill-opacity="0.16"/>
+  <!-- Left shoreline pine silhouettes -->
+  <path d="M120 385L150 295L180 385Z" fill="#0B2034"/>
+  <path d="M168 385L194 316L220 385Z" fill="#10273C"/>
+  <path d="M214 385L236 330L258 385Z" fill="#0B2034"/>
+</svg>

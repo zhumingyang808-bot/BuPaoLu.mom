@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout title={`使用条款｜${SITE.name}`} description="访问与使用不跑路网站内容的基本条款。" canonical="/terms/" solidHeader={true}>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container" style="max-width:860px;">
+      <div class="eyebrow">政策说明</div>
+      <h1 class="section-heading">使用条款</h1>
+    </div>
+  </section>
+  <section class="band band--moon">
+    <div class="container prose" style="max-width:860px;">
+      <p>更新日期：{SITE.lastUpdated}</p>
+      <h2>内容用途</h2>
+      <p>本站提供的机场品牌资料整理、套餐费用计算示例、客户端配置教程与故障排查思路仅供信息参考与技术学习使用。请你在所在地区法律法规允许的范围内使用网络工具。</p>
+      <h2>价格与条款变动</h2>
+      <p>第三方服务商可能随时调整套餐定价、流量额度、优惠活动与可用地区。本站虽会尽力跟踪并更新归档，但最终成交条件均以对应品牌结算页面显示为准。</p>
+      <h2>知识产权</h2>
+      <p>本站原创文字、品牌标识与界面设计归不跑路（{SITE.domain}）所有；各软件与服务品牌名称、商标归其各自权利人所有。</p>
+    </div>
+  </section>
+</BaseLayout>

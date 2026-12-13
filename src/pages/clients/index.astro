@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { CLIENTS } from '../../data/catalog';
+import { SITE } from '../../data/site';
+
+const all = await getCollection('articles');
+const clientArticles = all.filter((a) => a.data.category === 'client').sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title={`客户端教程中心｜Clash Verge Rev、Shadowrocket 与安卓指南｜${SITE.name}`}
+  description="区分图形界面客户端与代理核心，提供 Windows、macOS、iPhone 与 Android 平台订阅导入、模式切换与配置更新教程。"
+  canonical="/clients/"
+  solidHeader={true}
+>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="eyebrow">跨平台指南</div>
+      <h1 class="section-heading">客户端教程与软件目录</h1>
+      <p class="section-sub">先分清代理核心、图形界面客户端与服务商自研应用，再从活跃维护的官方渠道安装并导入订阅。</p>
+    </div>
+  </section>
+
+  <section class="band band--moon">
+    <div class="container">
+      <div class="grid-3" style="margin-bottom:48px;">
+        {CLIENTS.map((c) => (
+          <div style="padding:22px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="font-size:18px;color:var(--arctic-night);">{c.name}</strong>
+              <span class="chip chip--teal">{c.type}</span>
+            </div>
+            <p style="font-size:14px;color:var(--ink-muted);line-height:1.7;margin:0 0 12px;">{c.desc}</p>
+            <div style="font-size:13px;color:var(--ink);margin-bottom:12px;">平台：{c.platforms.join(' / ')}</div>
+            <div style="display:flex;gap:12px;font-size:13.5px;font-weight:600;">
+              <a href={c.tutorialHref} style="color:var(--deep-teal);">查看教程 →</a>
+              <a href={c.repoUrl} target="_blank" rel="noopener" style="color:var(--ink-muted);">发布渠道 ↗</a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="font-serif" style="font-size:24px;color:var(--arctic-night);margin:0 0 18px;">客户端教程文章</h2>
+      <div class="grid-2">
+        {clientArticles.map((art) => (
+          <a href={`/clients/${art.id}/`} style="display:block;padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius-md);background:#fff;">
+            <h3 style="font-family:var(--font-serif);font-size:19px;margin:0 0 8px;color:var(--arctic-night);">{art.data.title}</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-muted);line-height:1.7;">{art.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

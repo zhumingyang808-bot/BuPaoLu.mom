@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 52" width="210" height="52" fill="none">
+  <g transform="translate(2, 2)">
+    <rect width="48" height="48" rx="12" fill="#0B2034"/>
+    <path d="M26.5 14.5L46 7.5V20.5L26.5 17Z" fill="#F4B95F" fill-opacity="0.85"/>
+    <path d="M12.5 10.5L13.4 13.1L16 14L13.4 14.9L12.5 17.5L11.6 14.9L9 14L11.6 13.1L12.5 10.5Z" fill="#43C7B6"/>
+    <path d="M20.5 12.6C20.5 10.6 22 9.2 24 9.2C26 9.2 27.5 10.6 27.5 12.6H20.5Z" fill="#D95B4F"/>
+    <rect x="21.4" y="12.6" width="5.2" height="4.2" fill="#F4B95F"/>
+    <path d="M20.8 16.8H27.2L29.6 35.2H18.4L20.8 16.8Z" fill="#FBFAF6"/>
+    <path d="M20.1 21.8H27.9L28.5 26H19.5L20.1 21.8Z" fill="#D95B4F"/>
+    <path d="M19 30.2H29L29.6 34.4H18.4L19 30.2Z" fill="#D95B4F"/>
+    <path d="M8 38.8C14 36 20 40.5 27 38C33 35.8 37 39 41 37.5" stroke="#43C7B6" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <text x="62" y="29" fill="#0B2034" font-family="'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif" font-size="24" font-weight="700" letter-spacing="3">不跑路</text>
+  <text x="63" y="44" fill="#536876" font-family="'Noto Sans SC', 'PingFang SC', sans-serif" font-size="10.5" letter-spacing="2">选得安心 · 用得长久</text>
+</svg>

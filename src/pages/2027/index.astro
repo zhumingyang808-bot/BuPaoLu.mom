@@ -1,0 +1,28 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+const entry = await getEntry('articles', '2027-guide');
+if (!entry) throw new Error('Missing article: 2027-guide');
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  pubDate={entry.data.pubDate}
+  updatedDate={entry.data.updatedDate}
+  categoryLabel={entry.data.categoryLabel}
+  categoryHref="/2027/"
+  coverImage={entry.data.coverImage}
+  coverAlt={entry.data.coverAlt}
+  readingTime={entry.data.readingTime}
+  summaryAnswer={entry.data.summaryAnswer}
+  headings={headings}
+  faqs={entry.data.faqs}
+  relatedLinks={entry.data.relatedLinks}
+  canonical="/2027/"
+>
+  <Content />
+</ArticleLayout>

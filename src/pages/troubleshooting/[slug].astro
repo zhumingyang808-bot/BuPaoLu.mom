@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles
+    .filter((a) => a.data.category === 'troubleshooting' && a.id !== 'service-status')
+    .map((entry) => ({
+      params: { slug: entry.id },
+      props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
+  description={entry.data.description}
+  pubDate={entry.data.pubDate}
+  updatedDate={entry.data.updatedDate}
+  categoryLabel={entry.data.categoryLabel}
+  categoryHref="/troubleshooting/"
+  coverImage={entry.data.coverImage}
+  coverAlt={entry.data.coverAlt}
+  readingTime={entry.data.readingTime}
+  summaryAnswer={entry.data.summaryAnswer}
+  headings={headings}
+  faqs={entry.data.faqs}
+  relatedLinks={entry.data.relatedLinks}
+  canonical={`/troubleshooting/${entry.id}/`}
+>
+  <Content />
+</ArticleLayout>

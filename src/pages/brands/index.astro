@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands/index';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`全部机场品牌观察档案（${BRANDS.length}家）｜${SITE.name}`}
+  description={`收录 ${BRANDS.length} 家机场品牌的入门套餐、付款周期、优惠码、官网入口与最近复核日期，方便长期跟踪与横向对照。`}
+  canonical="/brands/"
+  solidHeader={true}
+>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="eyebrow">航海记录册 · 全量名录</div>
+      <h1 class="section-heading">机场品牌观察档案（{BRANDS.length} 家）</h1>
+      <p class="section-sub">
+        所有收录品牌的名称、代表套餐、付款周期、优惠信息与官网入口均来自同一份统一数据表。前六家提供独立深度评测，其余品牌保留基础档案供横向对照。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;">
+        <button type="button" class="filter-pill is-active" data-bf="all">全部（{BRANDS.length}）</button>
+        <button type="button" class="filter-pill" data-bf="top6">前六重点（6）</button>
+        <button type="button" class="filter-pill" data-bf="月付">月付入门</button>
+        <button type="button" class="filter-pill" data-bf="一次性">一次性流量</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--moon">
+    <div class="container">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>品牌</th>
+              <th>代表套餐</th>
+              <th>标价 / 周期</th>
+              <th>流量参考</th>
+              <th>优惠码</th>
+              <th>复核时间</th>
+              <th>入口</th>
+            </tr>
+          </thead>
+          <tbody id="brands-all-tbody">
+            {BRANDS.map((b) => (
+              <tr data-cycle={b.representativeCycle} data-top6={b.isTopSix ? 'true' : 'false'}>
+                <td style="font-family:var(--font-mono);color:var(--ink-muted);">{String(b.rank).padStart(2, '0')}</td>
+                <td>
+                  <strong style="color:var(--arctic-night);">{b.name}</strong>
+                  {b.establishedYear && <span style="display:block;font-size:12px;color:var(--ink-muted);">{b.establishedYear} 年开业资料</span>}
+                </td>
+                <td>{b.representativePlan}</td>
+                <td>
+                  <strong>{b.representativePrice !== null ? `¥${b.representativePrice}` : '见官网'}</strong>
+                  <span style="font-size:13px;color:var(--ink-muted);"> / {b.representativeCycle}</span>
+                </td>
+                <td style="font-size:13.5px;color:var(--ink-muted);">{b.representativeTraffic || '以结算页为准'}</td>
+                <td>
+                  {b.couponCode ? (
+                    <button type="button" class="coupon-pill" data-copy-coupon={b.couponCode}>{b.couponCode}</button>
+                  ) : (
+                    <span style="color:var(--ink-muted);">—</span>
+                  )}
+                </td>
+                <td style="font-size:13px;color:var(--ink-muted);white-space:nowrap;">{b.lastReviewed}</td>
+                <td style="white-space:nowrap;">
+                  <div style="display:flex;gap:10px;align-items:center;">
+                    {b.hasReview && <a href={`/reviews/${b.reviewSlug}/`} style="color:var(--deep-teal);font-weight:600;font-size:13px;">评测</a>}
+                    <a href={b.officialUrl} target="_blank" rel="nofollow sponsored noopener" style="color:var(--arctic-night);font-weight:600;font-size:13px;">官网 →</a>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .filter-pill { min-height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid #c5d6dc; background: #fff; color: var(--ink); font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .filter-pill.is-active { background: var(--arctic-night); color: var(--moon-white); border-color: var(--arctic-night); }
+  </style>
+  <script is:inline>
+    (() => {
+      const btns = document.querySelectorAll('[data-bf]');
+      const rows = document.querySelectorAll('#brands-all-tbody tr');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const mode = btn.getAttribute('data-bf');
+          rows.forEach((row) => {
+            const show = mode === 'all' || (mode === 'top6' && row.getAttribute('data-top6') === 'true') || row.getAttribute('data-cycle') === mode;
+            row.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

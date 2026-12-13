@@ -1,0 +1,282 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { GET_BRAND } from '../data/brands/index';
+import { SITE } from '../data/site';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  seoTitle?: string;
+  description: string;
+  pubDate: string;
+  updatedDate: string;
+  categoryLabel: string;
+  categoryHref: string;
+  coverImage?: string;
+  coverAlt?: string;
+  brandId?: string;
+  readingTime?: string;
+  summaryAnswer?: string;
+  headings?: Heading[];
+  faqs?: { q: string; a: string }[];
+  relatedLinks?: { title: string; href: string; desc?: string }[];
+  canonical: string;
+}
+
+const {
+  title,
+  seoTitle,
+  description,
+  pubDate,
+  updatedDate,
+  categoryLabel,
+  categoryHref,
+  coverImage = '/images/cover-airport-recommend.svg',
+  coverAlt = title,
+  brandId,
+  readingTime = '10 分钟',
+  summaryAnswer,
+  headings = [],
+  faqs = [],
+  relatedLinks = [],
+  canonical,
+} = Astro.props;
+
+const brand = brandId ? GET_BRAND(brandId) : undefined;
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    datePublished: pubDate,
+    dateModified: updatedDate,
+    mainEntityOfPage: `${SITE.url}${canonical}`,
+    image: coverImage.startsWith('http') ? coverImage : `${SITE.url}${coverImage}`,
+    author: {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: `${SITE.url}/`,
+    },
+    publisher: {
+      '@id': `${SITE.url}/#organization`,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: categoryLabel, item: `${SITE.url}${categoryHref}` },
+      { '@type': 'ListItem', position: 3, name: title, item: `${SITE.url}${canonical}` },
+    ],
+  },
+];
+
+if (faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={seoTitle || `${title}｜${SITE.name}`}
+  description={description}
+  canonical={canonical}
+  ogImage={coverImage}
+  ogType="article"
+  solidHeader={true}
+  jsonLd={schemas}
+>
+  <section style="padding-top:calc(var(--header-height) + 28px);padding-bottom:36px;background:linear-gradient(180deg,var(--snow-mist) 0%,var(--moon-white) 100%);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <nav aria-label="面包屑导航" style="font-size:13.5px;color:var(--ink-muted);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <a href="/" style="color:var(--deep-teal);">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href={categoryHref} style="color:var(--deep-teal);">{categoryLabel}</a>
+        <span aria-hidden="true">/</span>
+        <span>正文</span>
+      </nav>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
+        <span class="chip chip--teal">{categoryLabel}</span>
+        <span style="font-size:13.5px;color:var(--ink-muted);">发布：{pubDate}</span>
+        <span style="font-size:13.5px;color:var(--ink-muted);">更新：{updatedDate}</span>
+        <span style="font-size:13.5px;color:var(--ink-muted);">阅读约 {readingTime}</span>
+      </div>
+
+      <h1 class="font-serif" style="font-size:clamp(26px,3.4vw,42px);line-height:1.28;color:var(--arctic-night);margin:0 0 16px;max-width:28ch;">
+        {title}
+      </h1>
+
+      <p style="font-size:16.5px;line-height:1.8;color:var(--ink-muted);max-width:72ch;margin:0;">
+        {description}
+      </p>
+    </div>
+  </section>
+
+  <section class="band band--moon" style="padding-top:38px;">
+    <div class="container">
+      <div class="article-shell">
+        <div>
+          {coverImage && (
+            <figure style="margin:0 0 28px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft);">
+              <img
+                src={coverImage}
+                alt={coverAlt}
+                width="960"
+                height="540"
+                style="width:100%;aspect-ratio:16/9;object-fit:cover;"
+              />
+            </figure>
+          )}
+
+          {summaryAnswer && (
+            <div style="margin:0 0 28px;padding:18px 22px;border-radius:var(--radius-md);background:rgba(67,199,182,0.09);border:1px solid rgba(20,119,111,0.22);" data-pagefind-weight="2">
+              <div style="font-size:13px;font-weight:700;color:var(--deep-teal);letter-spacing:0.06em;margin-bottom:6px;">
+                核心结论速览
+              </div>
+              <p style="margin:0;font-size:15.5px;line-height:1.78;color:var(--arctic-night);">
+                {summaryAnswer}
+              </p>
+            </div>
+          )}
+
+          {brand && (
+            <div
+              data-exclude-wordcount
+              style="margin:0 0 28px;padding:20px 22px;border-radius:var(--radius-md);background:linear-gradient(135deg,#0B2034 0%,#17344A 100%);color:var(--moon-white);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;"
+            >
+              <div style="display:flex;gap:14px;align-items:center;">
+                <span class:list={['brand-emblem', { 'brand-emblem--gold': brand.rank === 1 }]}>{brand.monogram}</span>
+                <div>
+                  <div style="font-family:var(--font-serif);font-size:20px;font-weight:700;">{brand.name}</div>
+                  <div style="font-size:13.5px;color:rgba(213,233,239,0.85);">
+                    代表套餐：{brand.representativePlan}
+                    {brand.representativePrice !== null && ` · ¥${brand.representativePrice}`}
+                    {brand.representativeCycle !== '未标明' && `/${brand.representativeCycle}`}
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                {brand.couponCode && (
+                  <button type="button" class="coupon-pill coupon-pill--dark" data-copy-coupon={brand.couponCode}>
+                    优惠码 {brand.couponCode}
+                  </button>
+                )}
+                <a href={brand.officialUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn--gold btn--sm">
+                  前往官网
+                </a>
+              </div>
+            </div>
+          )}
+
+          {tocItems.length > 2 && (
+            <details style="margin:0 0 28px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--snow-mist);" data-exclude-wordcount>
+              <summary style="cursor:pointer;font-weight:700;color:var(--arctic-night);font-size:15px;">
+                文章目录（点击展开 / 收起）
+              </summary>
+              <ul style="margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;color:var(--ink-muted);">
+                {tocItems.map((h) => (
+                  <li style={h.depth === 3 ? 'margin-left:16px;' : ''}>
+                    <a href={`#${h.slug}`} style="color:var(--deep-teal);">{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+
+          <article class="prose" data-article-body>
+            <slot />
+          </article>
+
+          {faqs.length > 0 && (
+            <section style="margin-top:46px;max-width:var(--article-max);" data-exclude-wordcount>
+              <h2 class="font-serif" style="font-size:24px;color:var(--arctic-night);margin:0 0 18px;">
+                常见问题解答
+              </h2>
+              <div class="faq-list">
+                {faqs.map((item) => (
+                  <details class="faq-item">
+                    <summary>{item.q}</summary>
+                    <div class="faq-item__body">{item.a}</div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {relatedLinks.length > 0 && (
+            <section style="margin-top:46px;max-width:var(--article-max);" data-exclude-wordcount data-pagefind-ignore>
+              <h2 class="font-serif" style="font-size:22px;color:var(--arctic-night);margin:0 0 16px;">
+                延伸阅读与下一步
+              </h2>
+              <div class="grid-2">
+                {relatedLinks.map((link) => (
+                  <a
+                    href={link.href}
+                    style="display:block;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius-md);background:#fff;transition:border-color 0.2s ease,transform 0.2s ease;"
+                  >
+                    <div style="font-weight:700;color:var(--arctic-night);font-size:15.5px;margin-bottom:4px;">{link.title}</div>
+                    {link.desc && <div style="font-size:13.5px;color:var(--ink-muted);line-height:1.6;">{link.desc}</div>}
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:20px;position:sticky;top:calc(var(--header-height) + 22px);" data-pagefind-ignore>
+          {tocItems.length > 2 && (
+            <div style="padding:20px;border:1px solid var(--line);border-radius:var(--radius-md);background:#fff;box-shadow:var(--shadow-soft);">
+              <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--arctic-night);margin-bottom:12px;">
+                本篇导航
+              </div>
+              <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13.5px;">
+                {tocItems.slice(0, 10).map((h) => (
+                  <li style={h.depth === 3 ? 'padding-left:12px;border-left:2px solid var(--line);' : ''}>
+                    <a href={`#${h.slug}`} style="color:var(--ink-muted);line-height:1.5;display:block;">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div style="padding:20px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--snow-mist);">
+            <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--arctic-night);margin-bottom:12px;">
+              核心长期指南
+            </div>
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;">
+              <li><a href="/airport-recommend/" style="color:var(--deep-teal);font-weight:600;">稳定机场推荐 →</a></li>
+              <li><a href="/brands/" style="color:var(--ink);">机场品牌观察档案 →</a></li>
+              <li><a href="/plans/" style="color:var(--ink);">套餐价格与周期对比 →</a></li>
+              <li><a href="/avoid-pitfalls/" style="color:var(--ink);">机场避坑指南 →</a></li>
+              <li><a href="/service-status/" style="color:var(--ink);">服务异常识别与自查 →</a></li>
+            </ul>
+          </div>
+
+          <div style="padding:18px 20px;border:1px solid rgba(20,119,111,0.2);border-radius:var(--radius-md);background:rgba(67,199,182,0.08);font-size:13.5px;line-height:1.7;color:var(--ink-muted);">
+            <strong style="color:var(--arctic-night);display:block;margin-bottom:4px;">编辑与资料说明</strong>
+            本文围绕站长提供与公开整理的品牌参数、计费规则及常见网络原理编写。任何服务均可能出现调整，购买前请以对应品牌结算页为准。如发现字段变更，欢迎前往<a href="/corrections/" style="color:var(--deep-teal);text-decoration:underline;">内容纠错</a>反馈。
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

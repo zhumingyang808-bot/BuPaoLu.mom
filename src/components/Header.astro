@@ -1,0 +1,225 @@
+---
+import { MAIN_NAV, SITE } from '../data/site';
+
+interface Props {
+  solidOnLoad?: boolean;
+}
+
+const { solidOnLoad = false } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<header
+  id="site-header"
+  class:list={['site-header', { 'is-solid': solidOnLoad }]}
+  data-solid-lock={solidOnLoad ? 'true' : 'false'}
+>
+  <div class="container site-header__inner">
+    <a href="/" class="site-brand" aria-label={`${SITE.name} 首页`}>
+      <img
+        src="/logo-dark.svg"
+        alt="不跑路 Logo"
+        width="168"
+        height="42"
+        class="logo-dark-mode"
+      />
+      <img
+        src="/logo-light.svg"
+        alt="不跑路 Logo"
+        width="168"
+        height="42"
+        class="logo-light-mode"
+      />
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      {MAIN_NAV.map((item, idx) => (
+        <div class="nav-item" data-nav-item>
+          {item.children ? (
+            <>
+              <div class="nav-trigger-group">
+                <a
+                  href={item.href}
+                  class="nav-trigger"
+                  aria-current={currentPath === item.href ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+                <button
+                  type="button"
+                  class="nav-chevron-btn"
+                  aria-expanded="false"
+                  aria-controls={`nav-panel-${idx}`}
+                  aria-label={`展开${item.label}子菜单`}
+                  data-nav-toggle
+                >
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="nav-dropdown" id={`nav-panel-${idx}`} role="menu">
+                <div class="nav-dropdown__panel">
+                  {item.children.map((sub) => (
+                    <a href={sub.href} class="nav-dropdown__link" role="menuitem">
+                      <span class="nav-dropdown__title">{sub.label}</span>
+                      <span class="nav-dropdown__desc">{sub.desc}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </>
+          ) : (
+            <a
+              href={item.href}
+              class="nav-trigger"
+              aria-current={currentPath === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          )}
+        </div>
+      ))}
+    </nav>
+
+    <button
+      type="button"
+      class="mobile-menu-btn"
+      id="mobile-menu-open"
+      aria-label="打开菜单"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>
+  <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="站点导航菜单">
+    <div class="mobile-drawer__head">
+      <a href="/" class="site-brand">
+        <img src="/logo-light.svg" alt="不跑路 Logo" width="144" height="36" />
+      </a>
+      <button type="button" class="mobile-drawer__close" id="mobile-menu-close" aria-label="关闭菜单">×</button>
+    </div>
+
+    <nav aria-label="移动端导航">
+      {MAIN_NAV.map((item) =>
+        item.children ? (
+          <details class="mobile-nav-group">
+            <summary>
+              <span>{item.label}</span>
+              <span aria-hidden="true" style="color:#14776F;font-size:18px;">+</span>
+            </summary>
+            <div class="mobile-nav-group__links">
+              <a href={item.href} style="font-weight:600;color:#0B2034;">进入{item.label}</a>
+              {item.children.map((sub) => (
+                <a href={sub.href}>{sub.label}</a>
+              ))}
+            </div>
+          </details>
+        ) : (
+          <a href={item.href} class="mobile-nav-direct">{item.label}</a>
+        )
+      )}
+    </nav>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const header = document.getElementById('site-header');
+    const solidLock = header?.getAttribute('data-solid-lock') === 'true';
+
+    const syncHeader = () => {
+      if (!header) return;
+      if (solidLock || window.scrollY > 40) {
+        header.classList.add('is-solid');
+      } else {
+        header.classList.remove('is-solid');
+      }
+    };
+    window.addEventListener('scroll', syncHeader, { passive: true });
+    syncHeader();
+
+    // Desktop dropdown keyboard + click support with delayed leave
+    const navItems = document.querySelectorAll('[data-nav-item]');
+    navItems.forEach((item) => {
+      let timer;
+      const btn = item.querySelector('[data-nav-toggle]');
+      const close = () => {
+        item.classList.remove('is-open');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      };
+      const open = () => {
+        clearTimeout(timer);
+        navItems.forEach((other) => {
+          if (other !== item) {
+            other.classList.remove('is-open');
+            const ob = other.querySelector('[data-nav-toggle]');
+            if (ob) ob.setAttribute('aria-expanded', 'false');
+          }
+        });
+        item.classList.add('is-open');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      };
+      item.addEventListener('mouseenter', open);
+      item.addEventListener('mouseleave', () => {
+        timer = setTimeout(close, 160);
+      });
+      if (btn) {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (item.classList.contains('is-open')) close();
+          else open();
+        });
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        navItems.forEach((item) => {
+          item.classList.remove('is-open');
+          const b = item.querySelector('[data-nav-toggle]');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+        closeDrawer();
+      }
+    });
+
+    // Mobile drawer
+    const drawer = document.getElementById('mobile-drawer');
+    const openBtn = document.getElementById('mobile-menu-open');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const backdrop = document.getElementById('mobile-drawer-backdrop');
+    let savedScrollY = 0;
+
+    function openDrawer() {
+      if (!drawer || !openBtn) return;
+      savedScrollY = window.scrollY;
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    }
+
+    function closeDrawer() {
+      if (!drawer || !openBtn || !drawer.classList.contains('is-open')) return;
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      window.scrollTo(0, savedScrollY);
+      openBtn.focus();
+    }
+
+    openBtn?.addEventListener('click', openDrawer);
+    closeBtn?.addEventListener('click', closeDrawer);
+    backdrop?.addEventListener('click', closeDrawer);
+  })();
+</script>

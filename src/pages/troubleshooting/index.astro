@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+
+const all = await getCollection('articles');
+const items = all.filter((a) => a.data.category === 'troubleshooting').sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title={`网络故障自查中心｜超时、宽带差异与晚高峰排查｜${SITE.name}`}
+  description="提供机场节点全部超时、手机热点正常宽带异常、晚高峰降速、订阅更新失败与 AI 工具打不开等常见问题的逐步排查教程。"
+  canonical="/troubleshooting/"
+  solidHeader={true}
+>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="eyebrow">逐步定位 · 不靠猜测</div>
+      <h1 class="section-heading">网络故障与异常自查中心</h1>
+      <p class="section-sub">先区分本地网络、客户端配置与服务公告状态。无需提供账号或订阅密钥，按顺序排查即可缩小问题范围。</p>
+    </div>
+  </section>
+
+  <section class="band band--moon">
+    <div class="container">
+      <div class="grid-2">
+        {items.map((art) => (
+          <a href={art.id === 'service-status' ? '/service-status/' : `/troubleshooting/${art.id}/`} style="display:block;padding:22px;border:1px solid var(--line);border-radius:var(--radius-md);background:#fff;">
+            <span class="chip chip--red">故障排查</span>
+            <h2 style="font-family:var(--font-serif);font-size:20px;margin:10px 0 8px;color:var(--arctic-night);">{art.data.title}</h2>
+            <p style="margin:0;font-size:14.5px;color:var(--ink-muted);line-height:1.72;">{art.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

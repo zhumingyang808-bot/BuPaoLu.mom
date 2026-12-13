@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+
+const all = await getCollection('articles');
+const decisions = all.filter((a) => a.data.category === 'decision').sort((a, b) => a.data.order - b.data.order);
+const knowledge = all.filter((a) => a.data.category === 'knowledge').sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title={`网络知识与消费决策库｜线路、倍率、AI与套餐选择｜${SITE.name}`}
+  description="系统梳理机场月付年付成本、不限时流量、专线与中转区别、地区节点选择、流量倍率、AI 与流媒体网络条件。"
+  canonical="/knowledge/"
+  solidHeader={true}
+>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="eyebrow">长期阅读</div>
+      <h1 class="section-heading">网络知识与套餐决策库</h1>
+      <p class="section-sub">先看懂基本概念与计费逻辑，再对照具体品牌与套餐，能避免大多数信息差带来的消费踩坑。</p>
+    </div>
+  </section>
+
+  <section class="band band--moon">
+    <div class="container">
+      <h2 class="font-serif" style="font-size:24px;color:var(--arctic-night);margin:0 0 18px;">套餐与消费决策（{decisions.length} 篇）</h2>
+      <div class="grid-2" style="margin-bottom:44px;">
+        {decisions.map((art) => (
+          <a href={`/knowledge/${art.id}/`} style="display:block;padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius-md);background:#fff;">
+            <span class="chip chip--gold">消费决策</span>
+            <h3 style="font-family:var(--font-serif);font-size:19px;margin:10px 0 8px;color:var(--arctic-night);">{art.data.title}</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-muted);line-height:1.7;">{art.data.description}</p>
+          </a>
+        ))}
+      </div>
+
+      <h2 class="font-serif" style="font-size:24px;color:var(--arctic-night);margin:0 0 18px;">网络原理与应用场景（{knowledge.length} 篇）</h2>
+      <div class="grid-2">
+        {knowledge.map((art) => (
+          <a href={`/knowledge/${art.id}/`} style="display:block;padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius-md);background:#fff;">
+            <span class="chip chip--teal">网络知识</span>
+            <h3 style="font-family:var(--font-serif);font-size:19px;margin:10px 0 8px;color:var(--arctic-night);">{art.data.title}</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-muted);line-height:1.7;">{art.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

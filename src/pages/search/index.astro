@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`站内搜索｜${SITE.name}`}
+  description="搜索不跑路收录的机场品牌、套餐价格、优惠码、客户端教程与故障排查文章。"
+  canonical="/search/"
+  solidHeader={true}
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container" style="max-width:860px;">
+      <div class="eyebrow">站内中文检索</div>
+      <h1 class="section-heading">搜索品牌、套餐与技术教程</h1>
+      <p class="section-sub">试试输入：不跑路、快狸、极连云、光年梯、年付机场、不限时套餐、Clash、Shadowrocket、ChatGPT、节点超时。</p>
+    </div>
+  </section>
+
+  <section class="band band--moon">
+    <div class="container" style="max-width:860px;">
+      <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+      <div id="search"></div>
+      <script is:inline src="/pagefind/pagefind-ui.js"></script>
+      <script is:inline>
+        window.addEventListener('DOMContentLoaded', () => {
+          if (typeof PagefindUI !== 'undefined') {
+            new PagefindUI({
+              element: '#search',
+              showSubResults: true,
+              translations: {
+                placeholder: '输入关键词搜索，如：快狸 / 节点超时 / Clash',
+                clear_search: '清空',
+                load_more: '加载更多结果',
+                search_label: '搜索本站内容',
+                zero_results: '未找到与“[SEARCH_TERM]”直接相关的结果，试试更短的关键词。',
+                many_results: '找到 [COUNT] 条与“[SEARCH_TERM]”相关的结果',
+                one_result: '找到 1 条与“[SEARCH_TERM]”相关的结果',
+              },
+            });
+          } else {
+            const el = document.getElementById('search');
+            if (el) el.innerHTML = '<p style="color:#536876;">站内搜索索引将在构建后生成，请使用 npm run build 生成静态产物后访问。</p>';
+          }
+        });
+      </script>
+    </div>
+  </section>
+</BaseLayout>

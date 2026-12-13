@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout title={`品牌观察与编辑方法｜${SITE.name}`} description="说明不跑路如何收集品牌资料、比较套餐价格、处理信息缺口以及区分临时故障与持续异常。" canonical="/methodology/" solidHeader={true}>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container" style="max-width:860px;">
+      <div class="eyebrow">编辑规范</div>
+      <h1 class="section-heading">品牌观察与编辑方法</h1>
+    </div>
+  </section>
+  <section class="band band--moon">
+    <div class="container prose" style="max-width:860px;">
+      <h2>资料来源与归档原则</h2>
+      <p>本站品牌基础信息来源于站长提供与公开可见的产品资料，包括套餐名称、周期、流量额度、官网入口与公开优惠码。每次重要变更均记录实际观察日期与来源类别，不反向补造历史价格或过往月份事件。</p>
+      <h2>同口径套餐比较规则</h2>
+      <ul>
+        <li>按付款周期严格分组：月付、年付、一次性流量包分开展示，不混排。</li>
+        <li>连续 12 个月费用仅作为“单月原价 × 12”的预算参考，不等同于官方年付折扣价。</li>
+        <li>年付套餐同时标注实际年付金额与折算月均金额；不限时流量包明确说明总量属性。</li>
+      </ul>
+      <h2>展示顺序说明</h2>
+      <p>本站前六位品牌（快狸、极连云、光年梯、大佬云、光速云、暮光加速）按固定编辑推荐顺序展示，其余品牌按初始归档顺序稳定呈现，不会在每次刷新时随机变动，也不会虚构百分制评分或存活率。</p>
+      <h2>服务异常判断口径</h2>
+      <p>单次官网打不开或个别节点超时，不足以推断品牌停止运营。本站建议依次排查本地网络/DNS、客户端系统时间、手机热点对比以及官方公告渠道；仅当多方持续异常且有明确依据时，才考虑调整观察结论。</p>
+    </div>
+  </section>
+</BaseLayout>

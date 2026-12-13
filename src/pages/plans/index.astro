@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { MONTHLY_PLANS, YEARLY_PLANS, ONETIME_PLANS } from '../../data/plans/index';
+import { SITE } from '../../data/site';
+
+// Sample monthly plans with known numeric traffic for visual SVG comparison
+const chartItems = [
+  { name: '快狸·月狸', price: 15, gb: 66 },
+  { name: '逐光云', price: 15, gb: 150 },
+  { name: '光速云', price: 17, gb: 110 },
+  { name: '极连云', price: 18, gb: 100 },
+  { name: '光年梯', price: 18, gb: 110 },
+  { name: '环球梯', price: 19, gb: 120 },
+  { name: '快狸·小狸', price: 22, gb: 150 },
+  { name: '微风·乘风', price: 25, gb: 200 },
+];
+---
+
+<BaseLayout
+  title={`机场套餐价格库｜月付、年付、一次性流量对比｜${SITE.name}`}
+  description="按月付、年付、一次性固定分组展示已收录机场套餐价格、流量额度、重置规则与连续 12 个月费用计算示例。"
+  canonical="/plans/"
+  solidHeader={true}
+>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="eyebrow">静态价格对照 · 同口径比较</div>
+      <h1 class="section-heading">机场套餐价格库（月付 / 年付 / 一次性）</h1>
+      <p class="section-sub">
+        严格区分按月刷新的周期套餐与一次性总量套餐。不同计费周期不混排，连续 12 个月示例仅按单月价格 × 12 估算。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
+        <a href="#monthly" class="btn btn--teal btn--sm">月付套餐（{MONTHLY_PLANS.length}）</a>
+        <a href="#yearly" class="btn btn--outline btn--sm">年付套餐（{YEARLY_PLANS.length}）</a>
+        <a href="#onetime" class="btn btn--outline btn--sm">一次性流量（{ONETIME_PLANS.length}）</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--moon">
+    <div class="container">
+      <!-- SVG Visual Price vs Annualized Cost -->
+      <div style="margin-bottom:48px;padding:24px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--snow-mist);">
+        <h2 class="font-serif" style="font-size:21px;color:var(--arctic-night);margin:0 0 6px;">常见入门月付套餐：单月标价与连续 12 个月示例</h2>
+        <p style="font-size:13.5px;color:var(--ink-muted);margin:0 0 18px;">单位：人民币（元）。连续 12 个月费用 = 月付原价 × 12，不含优惠码与官方年付折扣。</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          {chartItems.map((item) => (
+            <div style="display:grid;grid-template-columns:110px 1fr 120px;gap:12px;align-items:center;font-size:13.5px;">
+              <strong style="color:var(--arctic-night);">{item.name}</strong>
+              <div style="height:22px;background:#dce6e8;border-radius:999px;overflow:hidden;position:relative;">
+                <div style={`height:100%;width:${Math.min(100, (item.price / 30) * 100)}%;background:linear-gradient(90deg,#14776F 0%,#43C7B6 100%);border-radius:999px;`}></div>
+              </div>
+              <span style="text-align:right;font-family:var(--font-mono);color:var(--ink);">¥{item.price}/月 · ¥{item.price * 12}/年</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <h2 id="monthly" class="font-serif" style="font-size:26px;color:var(--arctic-night);margin:0 0 16px;">一、月付套餐（共 {MONTHLY_PLANS.length} 款）</h2>
+      <div class="table-scroll" style="margin-bottom:44px;">
+        <table class="data-table">
+          <thead>
+            <tr><th>品牌</th><th>套餐</th><th>月付标价</th><th>连续12月示例</th><th>流量</th><th>重置与说明</th><th>优惠码</th><th>入口</th></tr>
+          </thead>
+          <tbody>
+            {MONTHLY_PLANS.map((p) => (
+              <tr>
+                <td><strong>{p.brandName}</strong></td>
+                <td>{p.planName}</td>
+                <td><strong>¥{p.price}</strong>/月</td>
+                <td style="color:var(--ink-muted);">约 ¥{Math.round(p.price * 12)}</td>
+                <td>{p.traffic}</td>
+                <td style="font-size:13px;color:var(--ink-muted);">{p.resetRule}</td>
+                <td>{p.discountCode ? <button type="button" class="coupon-pill" data-copy-coupon={p.discountCode}>{p.discountCode}</button> : '—'}</td>
+                <td><a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn--outline btn--sm">官网</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="yearly" class="font-serif" style="font-size:26px;color:var(--arctic-night);margin:0 0 16px;">二、年付套餐（共 {YEARLY_PLANS.length} 款）</h2>
+      <div class="table-scroll" style="margin-bottom:44px;">
+        <table class="data-table">
+          <thead>
+            <tr><th>品牌</th><th>套餐</th><th>年付标价</th><th>月均折算</th><th>流量</th><th>规则说明</th><th>优惠码</th><th>入口</th></tr>
+          </thead>
+          <tbody>
+            {YEARLY_PLANS.map((p) => (
+              <tr>
+                <td><strong>{p.brandName}</strong></td>
+                <td>{p.planName}</td>
+                <td><strong>¥{p.price}</strong>/年</td>
+                <td style="color:var(--deep-teal);font-weight:600;">约 ¥{(p.price / 12).toFixed(2)}/月</td>
+                <td>{p.traffic}</td>
+                <td style="font-size:13px;color:var(--ink-muted);">{p.note || p.resetRule}</td>
+                <td>{p.discountCode ? <button type="button" class="coupon-pill" data-copy-coupon={p.discountCode}>{p.discountCode}</button> : '—'}</td>
+                <td><a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn--outline btn--sm">官网</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="onetime" class="font-serif" style="font-size:26px;color:var(--arctic-night);margin:0 0 16px;">三、一次性 / 不限时流量套餐（共 {ONETIME_PLANS.length} 款）</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>品牌</th><th>套餐</th><th>一次性金额</th><th>流量额度</th><th>有效期与说明</th><th>入口</th></tr>
+          </thead>
+          <tbody>
+            {ONETIME_PLANS.map((p) => (
+              <tr>
+                <td><strong>{p.brandName}</strong></td>
+                <td>{p.planName}</td>
+                <td><strong>¥{p.price}</strong></td>
+                <td>{p.traffic}</td>
+                <td style="font-size:13px;color:var(--ink-muted);">{p.resetRule}</td>
+                <td><a href={p.officialUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn--outline btn--sm">官网</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

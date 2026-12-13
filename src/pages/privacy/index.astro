@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout title={`隐私政策｜${SITE.name}`} description="不跑路博客的隐私保护说明与数据采集边界。" canonical="/privacy/" solidHeader={true}>
+  <section style="padding-top:calc(var(--header-height) + 32px);padding-bottom:44px;background:var(--snow-mist);border-bottom:1px solid var(--line);">
+    <div class="container" style="max-width:860px;">
+      <div class="eyebrow">政策说明</div>
+      <h1 class="section-heading">隐私政策</h1>
+    </div>
+  </section>
+  <section class="band band--moon">
+    <div class="container prose" style="max-width:860px;">
+      <p>更新日期：{SITE.lastUpdated}</p>
+      <h2>我们收集哪些信息？</h2>
+      <p>本站为纯静态内容博客，不要求用户注册账号，也不收集手机号、身份证件、支付卡信息或任何代理订阅密钥。站内搜索功能完全在浏览器本地加载静态索引文件运行。</p>
+      <h2>外部链接与第三方服务</h2>
+      <p>本站包含指向各机场品牌官网及开源客户端发布页面的外部链接。当你点击离开本站前往第三方网站后，适用该网站自身的隐私政策与服务条款。建议你在任何第三方站点注册或付款前，妥善保护个人常用密码与隐私信息。</p>
+      <h2>信息安全提醒</h2>
+      <p>请勿在任何公开评论区、社群截图或邮件纠错中发送包含个人 token 的完整订阅链接，以免流量被他人盗用。</p>
+    </div>
+  </section>
+</BaseLayout>
